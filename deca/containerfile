@@ -53,6 +53,6 @@ RUN <<-'EOT' sh
  mkdir -p /usr/share/deca
 EOT
  
-COPY system/* /usr/share/deca/
+COPY deca/system/* /usr/share/deca/
 RUN bootc container lint # verify image
 

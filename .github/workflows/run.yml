@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   build_push:
-    name: Build deca:latest and push to GHCR
+    name: Build and push deca:latest
     runs-on: ubuntu-latest
 
     permissions:
