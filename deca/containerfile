@@ -8,10 +8,9 @@ RUN <<-'EOT' sh
   borgbackup
   @cinnamon-desktop-environment
   flatpak
-  lightdm
-  lightdm-gtk-greeter
   niri
   noctalia
+  sddm
   xdg-desktop-portal-gtk
   yt-dlp
   )
