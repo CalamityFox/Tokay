@@ -40,7 +40,6 @@ jobs:
             "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
             "$GITHUB_SHA"
           git checkout FETCH_HEAD
-          echo "DATE=$(date +%Y%m%d)" >> "$GITHUB_OUTPUT"
 
       - name: Clear space
         run: |
@@ -59,6 +58,8 @@ jobs:
       - name: Build w. Buildah
         run: |
           set -eoux pipefail
+          DATE=$(date +%Y%m%d)
+          
           buildah bud \
           --pull=newer \
           --tag "deca:latest" \
@@ -69,6 +70,7 @@ jobs:
       - name: Rechunk w. Chunkah
         run: |
           set -eoux pipefail
+          DATE=$(date +%Y%m%d)
 
           WORKDIR="$(mktemp -d ./deca_chunkah_XXXXXX)"
           WORKDIR="$(realpath "$WORKDIR")"
@@ -103,9 +105,9 @@ jobs:
         if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          DATE: $(date +%Y%m%d)
         run: |
           set -eoux pipefail
+          DATE=$(date +%Y%m%d)
 
           printenv TOKEN | podman login ghcr.io \
             -u "${{ github.actor }}" --password-stdin
