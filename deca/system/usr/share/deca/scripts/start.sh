@@ -31,9 +31,13 @@ if [[ $answer == "deca" ]]; then
         sudo flatpak override --filesystem=/usr/share/icons
         sudo flatpak override --filesystem=/usr/share/themes
         
+        rm -r /usr/share/plymouth
         cp --force --recursive /usr/share/deca/home/* $HOME
         
         hostnamectl set-hostname deca
+        dracut -f
+        rpm-ostree update
+        systemctl reboot
     else
     echo
     echo -e "  \e[1;91mOPERATION CANCELLED BY USER\e[0m"
