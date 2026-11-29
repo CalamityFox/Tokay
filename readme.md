@@ -4,15 +4,15 @@
 
 <br>
 
-`deca` is an immutable Linux distro based on [Fedora](https://fedoraproject.org)'s [Atomic Desktops](https://docs.fedoraproject.org/en-US/atomic-desktops) with the [Cinnamon](https://github.com/linuxmint/cinnamon) desktop environment.
+**deca** is an immutable Linux distro based on [Fedora's Atomic Desktops](https://docs.fedoraproject.org/en-US/atomic-desktops). It comes with the [`niri`](https://github.com/niri-wm/niri) window manager and [`noctalia`](https://noctalia.dev/shell) shell, with [`cinnamon`](https://github.com/linuxmint/cinnamon) for those who want a more standard desktop.
 
 <br>
 
-All of `deca`'s code is kept in the [**run.yml**](.github/workflows/run.yml) workflow, including the faux-[containerfile](https://github.com/containers/common/blob/main/docs/Containerfile.5.md) **decaconf**. It pulls [fedora-bootc:latest](https://quay.io/fedora/fedora-bootc) and modifies it according to the **decaconf**, imports the [**decafiles**](decafiles), rechunks the whole thing with [Chunkah](https://github.com/coreos/chunkah), and signs it with [Cosign](https://github.com/sigstore/cosign) before uploading it to GitHub's [Container Registry](https://github.blog/news-insights/product-news/introducing-github-container-registry).
+The [`run.yml`](.github/workflows/run.yml) workflow pulls [`fedora-bootc:latest`](https://quay.io/fedora/fedora-bootc) and modifies it according to the [`containerfile`](deca/containerfile). Then the image is rechunked with [`chunkah`](https://github.com/coreos/chunkah) and signed with [`cosign`](https://github.com/sigstore/cosign) before being uploaded to [ghcr.io](https://github.blog/news-insights/product-news/introducing-github-container-registry).
 
 <br>
 
-You can [rebase](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rebasing) to `deca` from any existing [rpm-ostree](https://coreos.github.io/rpm-ostree) or [bootc](https://bootc.dev) system:
+You can [rebase](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rebasing) to **deca** from any existing [`rpm-ostree`](https://coreos.github.io/rpm-ostree) or [`bootc`](https://bootc.dev) system:
 
 ```
 # Pin current deployment
