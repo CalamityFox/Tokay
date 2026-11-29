@@ -68,6 +68,7 @@ jobs:
            age
            borgbackup
            @cinnamon-desktop-environment
+           flatpak
            lightdm
            lightdm-gtk-greeter
            niri
@@ -114,7 +115,7 @@ jobs:
 
           bootc container lint
           EOT
-          COPY files/* /usr/share/deca/
+          COPY decafiles/* /usr/share/deca/
           EOF
 
       - name: Build w. Buildah
