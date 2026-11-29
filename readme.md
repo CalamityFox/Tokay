@@ -8,7 +8,7 @@
 
 <br>
 
-All of `deca`'s code is kept in the [**run.yml**](.github/workflows/run.yml) workflow, including the faux-[containerfile](https://github.com/containers/common/blob/main/docs/Containerfile.5.md) **decaconf**. It pulls [fedora-bootc:latest](https://quay.io/fedora/fedora-bootc) and modifies it according to the **decaconf**, imports the [**/decafiles**](decafiles), rechunks the whole thing with [Chunkah](https://github.com/coreos/chunkah), and signs it with [Cosign](https://github.com/sigstore/cosign) before uploading it to GitHub's [Container Registry](https://github.blog/news-insights/product-news/introducing-github-container-registry).
+All of `deca`'s code is kept in the [**run.yml**](.github/workflows/run.yml) workflow, including the faux-[containerfile](https://github.com/containers/common/blob/main/docs/Containerfile.5.md) **decaconf**. It pulls [fedora-bootc:latest](https://quay.io/fedora/fedora-bootc) and modifies it according to the **decaconf**, imports the [**decafiles**](decafiles), rechunks the whole thing with [Chunkah](https://github.com/coreos/chunkah), and signs it with [Cosign](https://github.com/sigstore/cosign) before uploading it to GitHub's [Container Registry](https://github.blog/news-insights/product-news/introducing-github-container-registry).
 
 <br>
 

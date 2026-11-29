@@ -1,14 +1,14 @@
 clear
 set -eou pipefail
 DATE=$(date +%Y%m%d)
-key="$HOME/.deca-recovery-key"
+KEY="$HOME/.deca-recovery-key"
 
-if [[ ! -f $key ]]; then
+if [[ ! -f $KEY ]]; then
     echo
     echo -e "\e[1;96m  deca can back up your data with \e[1;33mage,"
     echo -e "\e[1;96m  which uses a keyfile to encrypt and decrypt your data"
     echo
-    echo -e "\e[1;96m  Alternatively, you can use \e[1;33mPika Backups,"
+    echo -e "\e[1;96m  Alternatively, you can use \e[1;33mPika Backups\e[1;96m,"
     echo -e "\e[1;96m  which has a GUI and supports incremental backups"
     echo
     echo -e "\e[1;96m  For more info on how \e[1;33mage\e[1;96m works, head to:"
@@ -21,7 +21,7 @@ if [[ ! -f $key ]]; then
     echo
     while true; do
     read -rp "  " reply
-    [[ $reply == "I understand" ]] && age-keygen -pq -o .deca-recovery-key && echo -e "\e[1;96m  Key created at \e[1;33m$HOME/.deca-recovery-key\e[1;96m," && break
+    [[ $reply == "I understand" ]] && age-keygen -pq -o $HOME/.deca-recovery-key && echo -e "\e[1;96m  Key created at \e[1;33m$HOME/.deca-recovery-key\e[1;96m," && break
     echo -e "\e[1;31m  ERROR: Type 'I understand' to continue:"
 done
 fi
@@ -34,7 +34,7 @@ read -rp "  " TARGET
 
 [[ -d $TARGET ]] || { echo -e "\e[1;35m  Error: '$TARGET' is not a directory\e[0m" >&2; exit 1; }
 
-tar --create --xz --verbose $HOME | age -e -i=$HOME/.deca-recovery-key > "$TARGET/$(whoami)"-backup-"$DATE".tar.xz.age
+tar --create --xz --verbose $HOME | age -e -i=$KEY > "$TARGET/$(whoami)"-backup-"$DATE".tar.xz.age
 
 echo -e "\e[1;96m  Data backed up succesfully!"
 echo

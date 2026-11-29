@@ -91,12 +91,12 @@ fi
 
 clear
 echo
-echo -e "\e[1;34m            Welcome to \e[1;96mdeca\e[1;34m!"
+echo -e "\e[1;96m            Welcome to deca!"
 echo -e "\e[1;96m          --------------------"
-echo -e "\e[1;34m        update \e[1;96m|\e[1;34m update system + apps, reboot \e[0m"
-echo -e "\e[1;34m      rollback \e[1;96m|\e[1;34m boot previous ostree update"
-echo -e "\e[1;34m        backup \e[1;96m|\e[1;34m backup home folder with age"
+echo -e "\e[1;96m        update | update system + apps, reboot"
+echo -e "\e[1;96m      rollback | boot previous ostree update"
+echo -e "\e[1;96m        backup | backup home folder with age"
 echo
 alias 'update'="set -eou pipefail && flatpak update --noninteractive && rpm-ostree update --reboot"
-alias 'rollback'="set -eou pipefail && rpm-ostree rollback --quiet --reboot"
+alias 'rollback'="set -eou pipefail && rpm-ostree rollback --reboot"
 alias 'backup'="/usr/share/deca/scripts/age-backup.sh"
