@@ -41,8 +41,6 @@ jobs:
             "$GITHUB_SHA"
           git checkout FETCH_HEAD
 
-      - name: Clear space
-        run: |
           set -eoux pipefail
           df -h /
           sudo rm -rf \
@@ -55,7 +53,7 @@ jobs:
           sudo podman system prune --all --force || true
           df -h /
 
-      - name: Build w. Buildah
+      - name: Build with `buildah`
         run: |
           set -eoux pipefail
           DATE=$(date +%Y%m%d)
@@ -67,7 +65,7 @@ jobs:
           --tag "deca:latest-$DATE" \
           --file deca/containerfile .
 
-      - name: Rechunk w. Chunkah
+      - name: Rechunk with `chunkah`
         run: |
           set -eoux pipefail
           DATE=$(date +%Y%m%d)
@@ -100,7 +98,7 @@ jobs:
             "deca:$DATE" \
             "deca:latest-$DATE"
 
-      - name: Push To GHCR
+      - name: Push to ghcr.io
         id: push-image
         if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         env:
@@ -121,7 +119,7 @@ jobs:
 
           echo "HASH=$HASH" >> "$GITHUB_OUTPUT"
 
-      - name: Sign w. Cosign
+      - name: Sign with `cosign`
         id: sign-image
         if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         env:
