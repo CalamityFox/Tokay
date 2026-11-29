@@ -10,7 +10,7 @@ on:
     branches:
       - main
     paths-ignore:
-      - '**/README.md'
+      - '**/readme.md'
       - '**/misc/*'
   workflow_dispatch:
 
@@ -40,6 +40,7 @@ jobs:
             "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
             "$GITHUB_SHA"
           git checkout FETCH_HEAD
+          echo "DATE=$(date +%Y%m%d)" >> "$GITHUB_OUTPUT"
 
       - name: Clear space
         run: |
@@ -56,8 +57,6 @@ jobs:
           df -h /
 
       - name: Build w. Buildah
-        env:
-          DATE: $(date +%Y%m%d)
         run: |
           set -eoux pipefail
           buildah bud \
@@ -68,8 +67,6 @@ jobs:
           --file deca/containerfile .
 
       - name: Rechunk w. Chunkah
-        env:
-          DATE: $(date +%Y%m%d)
         run: |
           set -eoux pipefail
 
