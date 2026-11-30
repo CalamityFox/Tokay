@@ -22,6 +22,7 @@ RUN <<-'EOT' sh
   fuzzel
   gnome-software
   gnome-terminal
+  lightdm*
   mpv
   pidgin
   ptyxis
@@ -29,8 +30,7 @@ RUN <<-'EOT' sh
   simple-scan
   swaylock
   thunderbird
-  transmission
-  transmission-gtk
+  transmission*
   velocitty
   waybar
   xawtv
@@ -52,6 +52,6 @@ RUN <<-'EOT' sh
  mkdir -p /usr/share/deca
 EOT
  
-COPY deca/system/* /usr/share/deca/
+COPY deca/system/* /
 RUN bootc container lint # verify image
 
