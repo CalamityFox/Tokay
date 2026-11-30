@@ -37,6 +37,28 @@ if [[ $answer == "deca" ]]; then
         hostnamectl set-hostname deca
         dracut -f
         rpm-ostree update
+        
+        rpm-ostree kargs --append-if-missing=zram.enabled=0 --delete-if-present=rhgb
+        rpm-ostree initramfs --enable
+        
+        
+        --stateroot=STATEROOT             Operate on provided STATEROOT
+  --deploy-index=INDEX              Modify the kernel args from a specific deployment based on index. Index is in the form of a number (e.g. 0 means the first deployment in the list)
+  --reboot                          Initiate a reboot after operation is complete
+  --append=KEY=VALUE                Append kernel argument; useful with e.g. console= that can be used multiple times. empty value for an argument is allowed
+  --replace=KEY=VALUE=NEWVALUE      Replace existing kernel argument, the user is also able to replace an argument with KEY=VALUE if only one value exist for that argument 
+  --delete=KEY=VALUE                Delete a specific kernel argument key/val pair or an entire argument with a single key/value pair
+  --append-if-missing=KEY=VALUE     Like --append, but does nothing if the key is already present
+  --delete-if-present=KEY=VALUE     Like --delete, but does nothing if the key is already missing
+  --unchanged-exit-77               If no kernel args changed, exit 77
+  --import-proc-cmdline             Instead of modifying old kernel arguments, we modify args from current /proc/cmdline (the booted deployment)
+  --editor                          Use an editor to modify the kernel arguments
+  --lock-finalization               Prevent automatic deployment finalization on shutdown
+  --sysroot=SYSROOT                 Use system root SYSROOT (default: /)
+  --peer                            Force a peer-to-peer connection instead of using the system message bus
+  --version                         Print version information and exit
+  -q, --quiet                       Avoid printing most informational messages
+
         systemctl reboot
     else
     echo
