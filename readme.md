@@ -18,14 +18,14 @@ You can [rebase](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-up
 # Pin current deployment
 sudo ostree admin pin 0
 
-# Rebase with rpm-ostree:
+# Rebase with rpm-ostree
 rpm-ostree rebase ostree-unverified-registry:ghcr.io/calamityfox/deca
 ```
 ```
 # Pin current deployment
 sudo ostree admin pin 0
 
-# Rebase with bootc:
+# Rebase with bootc
 bootc switch --enforce-container-sigpolicy ghcr.io/calamityfox/deca
 ```
 <br>
