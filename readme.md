@@ -1,12 +1,15 @@
 <div align="center">
-<img src="misc/logo.svg" width="256"/>
-
+  
+[<img src="misc/logo.svg" width="256"/>]() \
+[<img src="misc/docs.svg" height="30"/>](misc/documentation.md)
+[<img src="misc/divider.svg" height="30"/>]()
+[<img src="misc/install.svg" height="30"/>](misc/install.md)
+[<img src="misc/divider.svg" height="30"/>]()
+[<img src="misc/bugs.svg" height="30"/>](https://github.com/CalamityFox/deca/issues)
 <br>
 
-**deca** is a stable Linux distro based on [Fedora's Atomic Desktops](https://docs.fedoraproject.org/en-US/atomic-desktops). \
-It comes with the [`niri`](https://github.com/niri-wm/niri) window manager and [`noctalia`](https://noctalia.dev/shell) shell, \
-and [`cinnamon`](https://github.com/linuxmint/cinnamon) for those who want a more standard desktop.
+<img src="misc/text.svg" width="400"/>
 
-[<img src="misc/queer.svg" width="300"/>](https://www.media.mit.edu/publications/your-brain-on-chatgpt)
+[<img src="misc/queer.svg" width="300"/>](/misc/disclaimer.md)
 
 </div>
