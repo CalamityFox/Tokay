@@ -28,6 +28,7 @@ RUN <<-'EOT' sh
   ptyxis
   rygel
   simple-scan
+  slick-greeter*
   swaylock
   thunderbird
   transmission*
