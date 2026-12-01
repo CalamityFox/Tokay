@@ -1,69 +1,58 @@
-FROM docker.io/debian/debian:forky AS bootc-builder
+FROM quay.io/fedora/fedora-bootc:latest
+RUN <<-'EOT' sh
+ 
+ set -eoux pipefail
+          
+ RPM=(
+  age
+  borgbackup
+  @cinnamon-desktop-environment
+  flatpak
+  niri
+  noctalia
+  sddm
+  xdg-desktop-portal-gtk
+  yt-dlp
+  )
+           
+ EXCLUDE=(
+  alacritty
+  eom
+  firefox
+  fuzzel
+  gnome-software
+  gnome-terminal
+  lightdm*
+  mpv
+  pidgin
+  ptyxis
+  rygel
+  simple-scan
+  slick-greeter*
+  swaylock
+  thunderbird
+  transmission*
+  velocitty
+  waybar
+  xawtv
+  xed
+  xfburn
+  xreader
+  yelp
+  zoitechat
+  )
 
-RUN apt install -y make git rust go-md2man ostree glibc pkgconf
+ EXCLUDED=()
+ for pkg in "${EXCLUDE[@]}"; do
+  EXCLUDED+=("--exclude=$pkg")
+ done
 
-RUN git clone --depth 1 https://github.com/bootc-dev/bootc.git /build/bootc && \
-    make -C /build/bootc bin install install-ostree-hooks DESTDIR=/output \
-        CARGO_OPTIONS="--no-default-features --features install-to-disk"
-
-FROM docker.io/debian/debian:forky
-
-COPY --from=bootc-builder /output /
-
-RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
-    --mount=type=tmpfs,dst=/tmp <<-'EOT' sh
-
-set -eoux pipefail
-
-apt install -y --no-install-recommends --no-install-suggests \
-    base \
-    linux \
-    linux-firmware \
-    amd-ucode \
-    intel-ucode \
-    dracut \
-    ostree \
-    skopeo \
-    podman \
-    bubblewrap \
-    btrfs-progs \
-    e2fsprogs \
-    xfsprogs \
-    dosfstools \
-    dbus \
-    dbus-glib \
-    glib2 \
-    shadow \
-    sudo \
-    openssh
-
-
-
-rm -rf /boot /home /root /usr/local /srv /opt /mnt /var \
-    /usr/lib/sysimage/log /usr/lib/sysimage/cache/pacman/pkg
-mkdir -p /sysroot /boot /usr/lib/ostree /var
-ln -sT sysroot/ostree /ostree
-ln -sT var/roothome /root
-ln -sT var/srv /srv
-ln -sT var/opt /opt
-ln -sT var/mnt /mnt
-ln -sT var/home /home
-ln -sT ../var/usrlocal /usr/local
-
-cat > /usr/lib/tmpfiles.d/bootc-base-dirs.conf <<'EOF'
-d /var/opt 0755 root root -
-d /var/home 0755 root root -
-d /var/srv 0755 root root -
-d /var/mnt 0755 root root -
-d /var/usrlocal 0755 root root -
-d /var/roothome 0700 root root -
-d /run/media 0755 root root -
-EOF
-
-
-
-
-
+ dnf5 install -y --skip-unavailable --setopt=install_weak_deps=False "${EXCLUDED[@]}" "${RPM[@]}"
+ rpm -qa
+          
+ mkdir -p /usr/share/deca
 EOT
-LABEL containers.bootc 1
-RUN bootc container lint
+ 
+COPY deca/system/ /
+RUN bootc container lint # verify image
+
