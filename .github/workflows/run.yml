@@ -57,30 +57,30 @@ jobs:
         run: |
           cat <<'EOF' >> decabuild
           FROM quay.io/fedora/fedora-bootc:latest
-        
+
           RUN <<-'EOT' sh
- 
+
           set -eoux pipefail
-          
+
           dnf install -y \
           --nogpgcheck \
           --repofrompath \
           'terra,https://repos.fyralabs.com/terra$releasever' terra-release
-          
+
           RPM=(
            age
            borgbackup
            flatpak
            greetd
            luciole-nightly
+           niri
            noctalia
            noctalia-greeter
-           umbriel-nightly
            rsync
            sddm
            xdg-desktop-portal-gtk
            )
-           
+
           EXCLUDE=(
            alacritty
            eom
