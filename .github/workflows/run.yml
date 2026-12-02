@@ -55,62 +55,61 @@ jobs:
           
       - name: Containerfile
         run: |
-        set -eoux pipefail
-        cat <<'EOF' >> decaconf
-        FROM quay.io/fedora/fedora-bootc:latest
+          cat <<'EOF' >> decaconf
+          FROM quay.io/fedora/fedora-bootc:latest
         
-        RUN <<-'EOT' sh
+          RUN <<-'EOT' sh
  
-        set -eoux pipefail
+          set -eoux pipefail
           
-        RPM=(
-         age
-         borgbackup
-         @cinnamon-desktop-environment
-         flatpak
-         sddm
-         xdg-desktop-portal-gtk
-         )
+          RPM=(
+           age
+           borgbackup
+           @cinnamon-desktop-environment
+           flatpak
+           sddm
+           xdg-desktop-portal-gtk
+           )
            
-        EXCLUDE=(
-         alacritty
-         eom
-         firefox
-         fuzzel
-         gnome-software
-         gnome-terminal
-         lightdm*
-         mpv
-         pidgin
-         ptyxis
-         rygel
-         simple-scan
-         slick-greeter*
-         swaylock
-         thunderbird
-         transmission*
-         velocitty
-         waybar
-         xawtv
-         xed
-         xfburn
-         xreader
-         yelp
-         zoitechat
-         )
+          EXCLUDE=(
+           alacritty
+           eom
+           firefox
+           fuzzel
+           gnome-software
+           gnome-terminal
+           lightdm*
+           mpv
+           pidgin
+           ptyxis
+           rygel
+           simple-scan
+           slick-greeter*
+           swaylock
+           thunderbird
+           transmission*
+           velocitty
+           waybar
+           xawtv
+           xed
+           xfburn
+           xreader
+           yelp
+           zoitechat
+           )
 
-        EXCLUDED=()
-        for pkg in "${EXCLUDE[@]}"; do
-         EXCLUDED+=("--exclude=$pkg")
-        done
+          EXCLUDED=()
+          for pkg in "${EXCLUDE[@]}"; do
+           EXCLUDED+=("--exclude=$pkg")
+          done
 
-        dnf5 install -y --skip-unavailable --setopt=install_weak_deps=False "${EXCLUDED[@]}" "${RPM[@]}"
-        rpm -qa
+          dnf5 install -y --skip-unavailable --setopt=install_weak_deps=False "${EXCLUDED[@]}" "${RPM[@]}"
+          rpm -qa
           
-        mkdir -p /usr/share/deca
-        bootc container lint
-       EOT
-       EOF
+          mkdir -p /usr/share/deca
+          bootc container lint
+         EOT
+         EOF
 
 
       - name: Build with `buildah`
