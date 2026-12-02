@@ -3,7 +3,7 @@
 [<img src="misc/media/logo.svg" width="200"/>]() \
 [<img src="misc/media/docs.svg" height="30"/>](misc/documentation.md)
 [<img src="misc/media/divider.svg" height="30"/>]()
-[<img src="misc/media/install.svg" height="30"/>](misc/installation.md)
+[<img src="misc/media/workflow.svg" height="30"/>](.github/workflows/run.yml)
 [<img src="misc/media/divider.svg" height="30"/>]()
 [<img src="misc/media/bugs.svg" height="30"/>](https://github.com/CalamityFox/deca/issues)
 <br>
