@@ -11,7 +11,7 @@ on:
       - main
     paths-ignore:
       - '**/readme.md'
-      - '**/misc/documentation.md'
+      - '**/documentation.md'
   workflow_dispatch:
 
 
