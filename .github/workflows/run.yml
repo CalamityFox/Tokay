@@ -11,7 +11,7 @@ on:
       - main
     paths-ignore:
       - '**/readme.md'
-      - '**/misc/*'
+      - '**/misc/documentation.md'
   workflow_dispatch:
 
 
@@ -52,7 +52,7 @@ jobs:
             /usr/share/swift
           sudo podman system prune --all --force || true
           df -h /
-          
+
       - name: Containerfile
         run: |
           cat <<'EOF' >> decaconf
