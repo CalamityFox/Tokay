@@ -64,7 +64,7 @@ jobs:
           
           dnf install -y \
           --nogpgcheck \
-          --repofrompath \ 
+          --repofrompath \
           'terra,https://repos.fyralabs.com/terra$releasever' terra-release
           
           RPM=(
