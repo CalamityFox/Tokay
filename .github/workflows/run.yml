@@ -62,12 +62,20 @@ jobs:
  
           set -eoux pipefail
           
+          dnf install -y \
+          --nogpgcheck \
+          --repofrompath \ 
+          'terra,https://repos.fyralabs.com/terra$releasever' terra-release
+          
           RPM=(
            age
            borgbackup
            flatpak
-           niri
+           greetd
+           luciole-nightly
            noctalia
+           noctalia-greeter
+           umbriel-nightly
            rsync
            sddm
            xdg-desktop-portal-gtk
@@ -111,7 +119,6 @@ jobs:
           "${EXCLUDED[@]}" "${RPM[@]}"
           
           rpm -qa
-          
           
           mkdir -p /usr/share/deca
           bootc container lint
