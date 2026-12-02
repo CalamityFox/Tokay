@@ -55,7 +55,7 @@ jobs:
 
       - name: Containerfile
         run: |
-          cat <<'EOF' >> decaconf
+          cat <<'EOF' >> decabuild
           FROM quay.io/fedora/fedora-bootc:latest
         
           RUN <<-'EOT' sh
@@ -122,7 +122,7 @@ jobs:
           --tag "deca:latest" \
           --tag "deca:$DATE" \
           --tag "deca:latest-$DATE" \
-          --file deca/decaconf .
+          --file decabuild .
 
       - name: Rechunk with `chunkah`
         run: |
