@@ -65,8 +65,9 @@ jobs:
           RPM=(
            age
            borgbackup
-           @cinnamon-desktop-environment
            flatpak
+           niri
+           noctalia
            sddm
            xdg-desktop-portal-gtk
            )
@@ -126,9 +127,9 @@ jobs:
           --verbose \
           --xattrs \
           /decaroot/ /
-          ls /
-          ls /usr/share/deca
-          cat /etc/sudoers
+          RUN ls /
+          RUN ls /usr/share/deca
+          RUN cat /etc/sudoers
           
           EOF
 
