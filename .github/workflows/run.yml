@@ -103,12 +103,33 @@ jobs:
            EXCLUDED+=("--exclude=$pkg")
           done
 
-          dnf5 install -y --skip-unavailable --setopt=install_weak_deps=False "${EXCLUDED[@]}" "${RPM[@]}"
+          dnf5 install -y \
+          --skip-unavailable \
+          --setopt=install_weak_deps=False \
+          "${EXCLUDED[@]}" "${RPM[@]}"
+          
           rpm -qa
+          
           
           mkdir -p /usr/share/deca
           bootc container lint
           EOT
+          
+          COPY root /decaroot
+          RUN rsync \
+          --recursive \
+          --executability \
+          --links \
+          --mkpath \
+          --perms \
+          --times \
+          --verbose \
+          --xattrs \
+          /decaroot/ /
+          ls /
+          ls /usr/share/deca
+          cat /etc/sudoers
+          
           EOF
 
 
