@@ -108,8 +108,8 @@ jobs:
           
           mkdir -p /usr/share/deca
           bootc container lint
-         EOT
-         EOF
+          EOT
+          EOF
 
 
       - name: Build with `buildah`
