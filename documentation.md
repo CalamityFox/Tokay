@@ -23,7 +23,8 @@ MORE TEXT
 
 ### ISO builds
 
-ISO builds will come at some point, but I'm focusing on making **deca** actually work first. \
+ISO builds will come at some point, \
+but I'm focusing on making **deca** actually work first. \
 Follow [#6](https://github.com/CalamityFox/deca/issues/6) for updates.
 
 ## Installation
@@ -78,7 +79,7 @@ not for AI to do my art and writing so I can do my laundry and dishes."](https:/
 
 With the latest [witchhunts](https://en.wikipedia.org/wiki/Witch_hunt) against transgender people \
 from the likes of the [Trump Administration](https://en.wikipedia.org/wiki/Persecution_of_transgender_people_under_the_second_Trump_administration), \
-I want to share [Martin Niemöller](https://en.wikipedia.org/wiki/Martin_Niem%C3%B6ller)'s [First They Came](https://en.wikipedia.org/wiki/First_They_Came):
+I want to share Martin Niemöller's [First They Came](https://en.wikipedia.org/wiki/First_They_Came):
 
 <div align="center">
   
