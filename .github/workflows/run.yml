@@ -73,9 +73,9 @@ jobs:
            flatpak
            greetd
            luciole-nightly
-           niri
            noctalia
            noctalia-greeter
+           umbriel-nightly
            rsync
            sddm
            xdg-desktop-portal-gtk
@@ -113,10 +113,7 @@ jobs:
            EXCLUDED+=("--exclude=$pkg")
           done
 
-          dnf5 install -y \
-          --skip-unavailable \
-          --setopt=install_weak_deps=False \
-          "${EXCLUDED[@]}" "${RPM[@]}"
+          dnf5 install -y "${RPM[@]}"
           
           rpm -qa
           
