@@ -72,12 +72,10 @@ jobs:
            borgbackup
            flatpak
            greetd
-           luciole-nightly
+           mango
            noctalia
            noctalia-greeter
-           umbriel-nightly
            rsync
-           sddm
            xdg-desktop-portal-gtk
            )
 
