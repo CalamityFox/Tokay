@@ -72,7 +72,6 @@ jobs:
            borgbackup
            flatpak
            greetd
-           mango
            niri
            noctalia
            noctalia-greeter
