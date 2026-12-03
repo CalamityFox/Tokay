@@ -79,6 +79,7 @@ jobs:
           borgbackup \
           flatpak \
           greetd \
+          luciole-nightly \
           niri \
           nm-connection-editor \
           noctalia \
