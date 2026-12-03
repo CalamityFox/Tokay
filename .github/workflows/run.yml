@@ -62,56 +62,21 @@ jobs:
 
           set -eoux pipefail
 
-          dnf install -y \
-          --nogpgcheck \
-          --repofrompath \
-          'terra,https://repos.fyralabs.com/terra$releasever' terra-release
-
-          RPM=(
-           age
-           borgbackup
-           flatpak
-           greetd
-           niri
-           noctalia
-           noctalia-greeter
-           rsync
-           xdg-desktop-portal-gtk
-           )
-
-          EXCLUDE=(
-           alacritty
-           eom
-           firefox
-           fuzzel
-           gnome-software
-           gnome-terminal
-           lightdm*
-           mpv
-           pidgin
-           ptyxis
-           rygel
-           simple-scan
-           slick-greeter*
-           swaylock
-           thunderbird
-           transmission*
-           velocitty
-           waybar
-           xawtv
-           xed
-           xfburn
-           xreader
-           yelp
-           zoitechat
-           )
-
-          EXCLUDED=()
-          for pkg in "${EXCLUDE[@]}"; do
-           EXCLUDED+=("--exclude=$pkg")
-          done
-
-          dnf5 install -y "${RPM[@]}"
+          dnf5 install -y \
+          --exclude=alacritty \
+          --exclude=fuzzel \
+          --exclude=rygel \
+          --exclude=swaylock \
+          --exclude=waybar \
+          age \
+          borgbackup \
+          flatpak \
+          greetd \
+          niri \
+          noctalia \
+          noctalia-greeter \
+          rsync \
+          xdg-desktop-portal-gtk
           
           rpm -qa
           
