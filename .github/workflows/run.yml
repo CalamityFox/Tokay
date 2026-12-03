@@ -61,6 +61,11 @@ jobs:
           RUN <<-'EOT' sh
 
           set -eoux pipefail
+          
+          dnf install -y \
+          --nogpgcheck \
+          --repofrompath \
+          'terra,https://repos.fyralabs.com/terra$releasever' terra-release
 
           dnf5 install -y \
           --exclude=alacritty \
