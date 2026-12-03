@@ -74,12 +74,19 @@ jobs:
           --exclude=swaylock \
           --exclude=waybar \
           age \
+          b43-fwcutter \
+          b43-openfwwf \
           borgbackup \
           flatpak \
           greetd \
           niri \
+          nm-connection-editor \
           noctalia \
           noctalia-greeter \
+          openconnect \
+          openvpn \
+          parted \
+          PackageKit \
           rsync \
           sddm \
           xdg-desktop-portal-gtk
