@@ -73,6 +73,7 @@ jobs:
            flatpak
            greetd
            mango
+           niri
            noctalia
            noctalia-greeter
            rsync
