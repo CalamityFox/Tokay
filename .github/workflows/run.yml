@@ -79,7 +79,14 @@ jobs:
           borgbackup \
           flatpak \
           greetd \
+          iw-6.17-3.fc45.x86_64
+          iwlbluetooth-firmware-20261124-1.fc45.noarch
+          iwlegacy-firmware \
+          iwlwifi-dvm-firmware \
+          iwlwifi-mld-firmware \
+          iwlwifi-mvm-firmware \
           luciole-nightly \
+          NetworkManager-wifi \
           niri \
           nm-connection-editor \
           noctalia \
@@ -90,7 +97,8 @@ jobs:
           PackageKit \
           rsync \
           sddm \
-          xdg-desktop-portal-gtk
+          xdg-desktop-portal-gtk \
+          zenity
           
           rpm -qa
           
