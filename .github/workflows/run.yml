@@ -94,10 +94,13 @@ jobs:
           openconnect \
           openvpn \
           parted \
+          pipewire \
+          pipewire-pulse \
           PackageKit \
           rsync \
           sddm \
           wireless-regdb \
+          wireplumer \
           wpa_supplicant \
           xdg-desktop-portal-gtk \
           zenity
