@@ -79,8 +79,8 @@ jobs:
           borgbackup \
           flatpak \
           greetd \
-          iw-6.17-3.fc45.x86_64
-          iwlbluetooth-firmware-20261124-1.fc45.noarch
+          iw \
+          iwlbluetooth-firmware \
           iwlegacy-firmware \
           iwlwifi-dvm-firmware \
           iwlwifi-mld-firmware \
@@ -97,6 +97,8 @@ jobs:
           PackageKit \
           rsync \
           sddm \
+          wireless-regdb \
+          wpa_supplicant \
           xdg-desktop-portal-gtk \
           zenity
           
