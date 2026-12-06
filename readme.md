@@ -1,4 +1,4 @@
-[<img src="misc/logo2.svg" width="420"/>]()
+[<img src="misc/readme-logo.svg" width="420"/>]()
 
 **deca** is an immutable Linux distro based on [Fedora's Atomic Desktops](https://docs.fedoraproject.org/en-US/atomic-desktops), \
 focusing on stability and security, as well as some accessibility tweaks.
@@ -12,7 +12,7 @@ It comes with [niri-wm](https://github.com/niri-wm/niri), [noctalia-shell](https
 
 [`run.yml`](.github/workflows/run.yml) pulls [fedora-bootc](quay.io/fedora/fedora-bootc) and builds it with [Buildah](https://buildah.io/) using the `decamake`. \
 It's then rechunked with [Chunkah](https://github.com/coreos/chunkah) and pushed to GitHub's [Container Registry](https://github.blog/news-insights/product-news/introducing-github-container-registry), \
-and signed with [Cosign](https://github.com/sigstore/cosign) to verify the authenticity of the uploaded image.
+and signed with my [Cosign](https://github.com/sigstore/cosign) [`public key`](misc/cosign.pub) to verify the authenticity of the uploaded image.
 
 <br>
 
@@ -71,7 +71,7 @@ Follow [#6](https://github.com/CalamityFox/deca/issues/6) for updates.
 
 If you find any bugs or issues in **deca**, please [report them!](https://github.com/CalamityFox/deca/issues) \
 For urgent security disclosures you can also send me an email, \
-and optionally encrypt your message with my [age](https://github.com/FiloSottile/age) [public key](misc/age.pub):
+and optionally encrypt your message with my [age](https://github.com/FiloSottile/age) [`public key`](misc/age.pub):
 
 *calamityfox [at] purelymail [dot] com*
 
@@ -95,6 +95,6 @@ I don't want them near my project.
 
 <br>
 
-[<img src="misc/footer.svg" width="300"/>](documentation.md#ai-policy)
+[<img src="misc/readme-footer.svg" width="300"/>](documentation.md#ai-policy)
 </div>
 
