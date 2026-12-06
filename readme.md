@@ -1,5 +1,5 @@
 [<img src="misc/readme-logo.svg" width="420"/>]()
-## 
+## Hiya!
 
 **deca** is an immutable Linux distro based on [Fedora's Atomic Desktops](https://docs.fedoraproject.org/en-US/atomic-desktops), \
 focusing on stability and security, as well as some accessibility tweaks.
