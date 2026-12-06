@@ -77,6 +77,14 @@ and optionally encrypt your message with my [age](https://github.com/FiloSottile
 
 <br>
 
+### Development
+
+**deca**'s development happens at [**deca-testing**](https://github.com/CalamityFox/deca-testing). \
+When **deca-testing** reaches a stable point, \
+it's changes are pushed to the main repo.
+
+<br>
+
 ### AI policy
 
 LLMs have led to [mass deforestation](https://www.theguardian.com/environment/ng-interactive/2026/oct/22/finland-google-felling-trees-datacentre), [cognitive debt](https://www.media.mit.edu/publications/your-brain-on-chatgpt), \
