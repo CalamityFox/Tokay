@@ -1,8 +1,9 @@
 <div align="center">
+</div>
 
-[<img src="misc/logo.svg" width="200"/>]()
+[<img src="misc/logo2.svg" width="420"/>]()
 
-**deca** is an immutable Linux distro based on [Fedora](https://fedoraproject.org)'s [Atomic Desktops](https://docs.fedoraproject.org/en-US/atomic-desktops), \
+**deca** is an immutable Linux distro based on [Fedora's Atomic Desktops](https://docs.fedoraproject.org/en-US/atomic-desktops), \
 focusing on stability and security, as well as some accessibility tweaks.
 
 
@@ -12,7 +13,7 @@ It comes with [`niri`](https://github.com/niri-wm/niri), [`noctalia`](https://no
 
 ### Container workflow
 
-[`run.yml`](.github/workflows/run.yml) pulls [fedora-bootc:latest](quay.io/fedora/fedora-bootc) builds it with [Buildah](https://buildah.io/) using the `decamake`. \
+[`run.yml`](.github/workflows/run.yml) pulls [fedora-bootc](quay.io/fedora/fedora-bootc) and builds it with [Buildah](https://buildah.io/) using the `decamake`. \
 It's then rechunked with [Chunkah](https://github.com/coreos/chunkah) and pushed to GitHub's [Container Registry](https://github.blog/news-insights/product-news/introducing-github-container-registry), \
 and signed with [Cosign](https://github.com/sigstore/cosign) to verify the authenticity of the uploaded image.
 
@@ -87,8 +88,6 @@ Regardless of your [opinion](https://arstechnica.com/ai/2026/07/linus-torvalds-t
 I don't want them near my project.
 
 <br>
-
-<div align="center">
 
 [<img src="misc/footer.svg" width="300"/>](documentation.md#ai-policy)
 </div>
