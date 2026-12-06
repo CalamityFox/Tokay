@@ -1,13 +1,10 @@
-<div align="center">
-</div>
-
 [<img src="misc/logo2.svg" width="420"/>]()
 
 **deca** is an immutable Linux distro based on [Fedora's Atomic Desktops](https://docs.fedoraproject.org/en-US/atomic-desktops), \
 focusing on stability and security, as well as some accessibility tweaks.
 
 
-It comes with [`niri`](https://github.com/niri-wm/niri), [`noctalia`](https://noctalia.dev/shell) shell, and sensibly configured applications.
+It comes with [niri-wm](https://github.com/niri-wm/niri), [noctalia-shell](https://noctalia.dev/shell), and sensibly configured applications.
 
 <br>
 
@@ -21,10 +18,10 @@ and signed with [Cosign](https://github.com/sigstore/cosign) to verify the authe
 
 ### Preinstalled software
 
-`fedora-bootc` images don't contain any graphical apps, \
+Fedora-bootc images don't contain any graphical apps, \
 so all that are included with **deca** are packaged as [Flatpaks](https://flatpak.org/).
 
-For a list of all preinstalled apps, see the [flatpaks.list](deca/system/usr/share/deca/flatpaks.list).
+For a list of all preinstalled apps, see the [`flatpaks.list`](deca/system/usr/share/deca/flatpaks.list).
 
 <br>
 
@@ -32,26 +29,27 @@ For a list of all preinstalled apps, see the [flatpaks.list](deca/system/usr/sha
 
 MORE TEXT
 
-
-
 <br>
 
 ### Installation
 
-You can [rebase](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rebasing) to **deca** from any [`rpm-ostree`](https://coreos.github.io/rpm-ostree) or [`bootc`](https://bootc.dev) system. \
+You can [rebase](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rebasing) to **deca** from any [rpm-ostree](https://coreos.github.io/rpm-ostree) or [bootc](https://bootc.dev) system. \
 Apps and data stored in `/home` persists across deployments.
 
-First you should [pin your current OSTree deployment](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#pinning-and-cleaning-deployments). \
+You should also [pin your current OSTree deployment](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#pinning-and-cleaning-deployments). \
 This ensures that if you run into any issues with **deca**, \
 you can just [roll back](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rolling-back) to your previous deployment:
 
 `sudo ostree admin pin 0`
 
+> [!NOTE]
+> Deployment pinning doesn't work on bootc-only systems
+
 <br>
 
-Then either rebase with `rpm-ostree`, or with `bootc`. \
-Rebasing with `rpm-ostree` is required to [layer](https://docs.fedoraproject.org/en-US/iot/adding-layered) packages, \
-though `bootc` [*may* replace](https://discussion.fedoraproject.org/t/why-replace-ostree-with-bootc-doesnt-ostree-do-its-job-well/147103/3) `rpm-ostree` in Fedora images someday:
+Then either rebase with rpm-ostree, or with bootc.
+> Rebasing with rpm-ostree is required to [layer](https://docs.fedoraproject.org/en-US/iot/adding-layered) packages, \
+> though [bootc *may* replace rpm-ostree](https://discussion.fedoraproject.org/t/why-replace-ostree-with-bootc-doesnt-ostree-do-its-job-well/147103/3) in Fedora images someday:
 
 <br>
 
@@ -73,7 +71,7 @@ Follow [#6](https://github.com/CalamityFox/deca/issues/6) for updates.
 
 If you find any bugs or issues in **deca**, please [report them!](https://github.com/CalamityFox/deca/issues) \
 For urgent security disclosures you can also send me an email, \
-and optionally encrypt your message with my [`age`](https://github.com/FiloSottile/age) [public key](misc/age.pub):
+and optionally encrypt your message with my [age](https://github.com/FiloSottile/age) [public key](misc/age.pub):
 
 *calamityfox [at] purelymail [dot] com*
 
