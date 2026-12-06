@@ -1,4 +1,4 @@
-[<img src="misc/readme-logo.svg" width="420"/>]()
+[<img src="misc/logo2.svg" width="420"/>]()
 ## Hiya!
 
 **deca** is an immutable Linux distro based on [Fedora's Atomic Desktops](https://docs.fedoraproject.org/en-US/atomic-desktops), \
@@ -96,6 +96,6 @@ I don't want them near my project.
 
 <br>
 
-[<img src="misc/readme-footer.svg" width="300"/>](documentation.md#ai-policy)
+[<img src="misc/footer.svg" width="300"/>](documentation.md#ai-policy)
 </div>
 
