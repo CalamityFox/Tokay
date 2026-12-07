@@ -4,8 +4,6 @@ on:
   pull_request:
     branches:
       - main
-  schedule:
-    - cron: '15 11 * * *'
   push:
     branches:
       - main
@@ -20,8 +18,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build_push:
-    name: Build and push deca:latest
+  workflow:
+    name: Container Workflow
     runs-on: ubuntu-latest
 
     permissions:
@@ -52,20 +50,20 @@ jobs:
             /usr/share/swift
           sudo podman system prune --all --force || true
           df -h /
+      
+      - name: Variables
+        run: |
+          echo "IMAGE=${{ github.event.repository.name }}" >> $GITHUB_ENV
+          echo "DATE=$(date +%Y%m%d)" >> $GITHUB_ENV
 
       - name: Containerfile
         run: |
-          cat <<'EOF' >> decabuild
+          cat <<'EOF' >> decamaker
           FROM quay.io/fedora/fedora-bootc:latest
 
           RUN <<-'EOT' sh
 
           set -eoux pipefail
-          
-          dnf install -y \
-          --nogpgcheck \
-          --repofrompath \
-          'terra,https://repos.fyralabs.com/terra$releasever' terra-release
 
           dnf5 install -y \
           --exclude=alacritty \
@@ -77,20 +75,22 @@ jobs:
           b43-fwcutter \
           b43-openfwwf \
           borgbackup \
+          dbus-broker \
+          file-roller \
           flatpak \
-          greetd \
+          gtk-layer-shell \
+          gtk4-layer-shell \
           iw \
           iwlbluetooth-firmware \
           iwlegacy-firmware \
           iwlwifi-dvm-firmware \
           iwlwifi-mld-firmware \
           iwlwifi-mvm-firmware \
-          luciole-nightly \
+          nautilus \
           NetworkManager-wifi \
           niri \
           nm-connection-editor \
           noctalia \
-          noctalia-greeter \
           openconnect \
           openvpn \
           parted \
@@ -99,15 +99,17 @@ jobs:
           sddm \
           wireless-regdb \
           wpa_supplicant \
+          xdg-desktop-portal \
           xdg-desktop-portal-gtk \
+          xdg-user-dirs \
           zenity
-          
+
           rpm -qa
-          
+
           mkdir -p /usr/share/deca
           bootc container lint
           EOT
-          
+
           COPY root /decaroot
           RUN rsync \
           --recursive \
@@ -129,29 +131,26 @@ jobs:
       - name: Build with `buildah`
         run: |
           set -eoux pipefail
-          DATE=$(date +%Y%m%d)
           
           buildah bud \
           --pull=newer \
-          --tag "deca:latest" \
-          --tag "deca:$DATE" \
-          --tag "deca:latest-$DATE" \
-          --file decabuild .
+          --tag "$IMAGE:latest" \
+          --tag "$IMAGE:$DATE" \
+          --file decamaker .
 
       - name: Rechunk with `chunkah`
         run: |
           set -eoux pipefail
-          DATE=$(date +%Y%m%d)
 
-          WORKDIR="$(mktemp -d ./deca_chunkah_XXXXXX)"
+          WORKDIR="$(mktemp -d ./${IMAGE}_chunkah_XXXXXX)"
           WORKDIR="$(realpath "$WORKDIR")"
           mkdir -p "$WORKDIR/out"
           trap 'rm -rf "$WORKDIR"' EXIT
 
-          podman inspect deca:latest > "$WORKDIR/chunkah-config.json"
+          podman inspect $IMAGE:latest > "$WORKDIR/chunkah-config.json"
 
           podman run --rm \
-            --mount=type=image,src=deca:latest,target=/chunkah \
+            --mount=type=image,src=$IMAGE:latest,target=/chunkah \
             -v "$WORKDIR/chunkah-config.json:/chunkah-config.json:ro,Z" \
             -v "$WORKDIR/out:/run/out:Z" \
             quay.io/coreos/chunkah:latest \
@@ -167,9 +166,8 @@ jobs:
           CHUNKID="$(podman pull "oci:$WORKDIR/out/chunked")"
 
           podman tag "$CHUNKID" \
-            "deca:latest" \
-            "deca:$DATE" \
-            "deca:latest-$DATE"
+            "$IMAGE:latest" \
+            "$IMAGE:$DATE"
 
       - name: Push to ghcr.io
         id: push-image
@@ -178,17 +176,18 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -eoux pipefail
-          DATE=$(date +%Y%m%d)
 
           printenv TOKEN | podman login ghcr.io \
             -u "${{ github.actor }}" --password-stdin
 
           HASH=""
-          for TAG in "$DATE" latest "latest-$DATE"; do
-            podman push --digestfile=/tmp/digestfile \
-              "deca:$TAG" "ghcr.io/calamityfox/deca:$TAG"
-            HASH=$(< /tmp/digestfile)
-          done
+          podman push --digestfile=/tmp/digestfile \
+          "$IMAGE:latest" "ghcr.io/calamityfox/$IMAGE:latest"
+          HASH=$(< /tmp/digestfile)
+
+          podman push --digestfile=/tmp/digestfile \
+          "$IMAGE:latest" "ghcr.io/calamityfox/$IMAGE:$DATE"
+          HASH=$(< /tmp/digestfile)
 
           echo "HASH=$HASH" >> "$GITHUB_OUTPUT"
 
@@ -197,13 +196,13 @@ jobs:
         if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         env:
           COSIGN: ${{ secrets.COSIGN }}
-          VERSION: v3.1.4
+          COSIGNVER: v3.1.4
           HASH: ${{ steps.push-image.outputs.HASH }}
         run: |
           set -eoux pipefail
           cd "$(mktemp -d)"
           curl -fsSL --retry 3 -o cosign \
-            "https://github.com/sigstore/cosign/releases/download/${VERSION}/cosign-linux-amd64"
+            "https://github.com/sigstore/cosign/releases/download/${COSIGNVER}/cosign-linux-amd64"
           sudo install -m 0755 cosign /usr/local/bin/cosign
 
           mkdir -p "$HOME/.docker"
@@ -211,7 +210,7 @@ jobs:
 
           cosign sign -y --new-bundle-format=false --use-signing-config=false \
             --key env://COSIGN \
-            "ghcr.io/calamityfox/deca@${HASH}"
+            "ghcr.io/calamityfox/${IMAGE}@${HASH}"
 
         # https://github.com/containers/container-libs/issues/388
         # https://github.com/coreos/rpm-ostree/issues/5509
