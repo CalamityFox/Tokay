@@ -66,13 +66,13 @@ Then either rebase with rpm-ostree, or with bootc.
 
 ISO builds will come at some point, \
 but I'm focusing on making **Tokay** actually work. \
-Follow [#6](https://github.com/CalamityFox/tokay/issues/6) for updates.
+Follow [#6](https://github.com/CalamityFox/Tokay/issues/6) for updates.
 
 <br>
 
 ## Bug reporting
 
-If you find any bugs or issues in **Tokay**, please [report them!](https://github.com/CalamityFox/tokay/issues) \
+If you find any bugs or issues in **Tokay**, please [report them!](https://github.com/CalamityFox/Tokay/issues) \
 For urgent security disclosures you can also send me an email, \
 and optionally encrypt your message with my [age](https://github.com/FiloSottile/age) [`public key`](misc/age.pub):
 
@@ -82,7 +82,7 @@ and optionally encrypt your message with my [age](https://github.com/FiloSottile
 
 ## Development
 
-**Tokay**'s development happens at [**Tokay-testing**](https://github.com/CalamityFox/tokay-testing). \
+**Tokay**'s development happens at [**Tokay-testing**](https://github.com/CalamityFox/Tokay-testing). \
 When **Tokay-testing** reaches a stable point, \
 it's changes are pushed to the main repo.
 
