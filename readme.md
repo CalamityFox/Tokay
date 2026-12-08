@@ -1,7 +1,11 @@
-[<img src="misc/logo2.svg" width="420"/>]()
+readme.md
+
+<br>
+
+[<img src="misc/tokay.svg" width="520"/>]()
 ## Hiya!
 
-**deca** is an immutable Linux distro based on [Fedora's Atomic Desktops](https://docs.fedoraproject.org/en-US/atomic-desktops), \
+***tokay*** is an immutable Linux distro based on [Fedora's Atomic Desktops](https://docs.fedoraproject.org/en-US/atomic-desktops), \
 focusing on stability and security, as well as some accessibility tweaks.
 
 
@@ -11,7 +15,7 @@ It comes with [niri-wm](https://github.com/niri-wm/niri), [noctalia-shell](https
 
 ## Container workflow
 
-[`run.yml`](.github/workflows/run.yml) pulls [fedora-bootc](quay.io/fedora/fedora-bootc) and builds it with [Buildah](https://buildah.io/) using the `decamake`. \
+[`run.yml`](.github/workflows/run.yml) pulls [fedora-bootc](quay.io/fedora/fedora-bootc) and builds it with [Buildah](https://buildah.io/) using the `tokaymake`. \
 It's then rechunked with [Chunkah](https://github.com/coreos/chunkah) and pushed to GitHub's [Container Registry](https://github.blog/news-insights/product-news/introducing-github-container-registry), \
 and signed with my [Cosign](https://github.com/sigstore/cosign) [`public key`](misc/cosign.pub) to verify the authenticity of the uploaded image.
 
@@ -20,9 +24,7 @@ and signed with my [Cosign](https://github.com/sigstore/cosign) [`public key`](m
 ## Preinstalled software
 
 Fedora-bootc images don't contain any graphical apps, \
-so all that are included with **deca** are packaged as [Flatpaks](https://flatpak.org/).
-
-For a list of all preinstalled apps, see the [`flatpaks.list`](deca/system/usr/share/deca/flatpaks.list).
+so all that are included with ***tokay*** are packaged as [Flatpaks](https://flatpak.org/).
 
 <br>
 
@@ -34,11 +36,11 @@ MORE TEXT
 
 ## Installation
 
-You can [rebase](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rebasing) to **deca** from any [rpm-ostree](https://coreos.github.io/rpm-ostree) or [bootc](https://bootc.dev) system. \
+You can [rebase](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rebasing) to ***tokay*** from any [rpm-ostree](https://coreos.github.io/rpm-ostree) or [bootc](https://bootc.dev) system. \
 Apps and data stored in `/home` persists across deployments.
 
 You should also [pin your current OSTree deployment](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#pinning-and-cleaning-deployments). \
-This ensures that if you run into any issues with **deca**, \
+This ensures that if you run into any issues with ***tokay***, \
 you can just [roll back](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rolling-back) to your previous deployment:
 
 `sudo ostree admin pin 0`
@@ -54,23 +56,23 @@ Then either rebase with rpm-ostree, or with bootc.
 
 <br>
 
-`rpm-ostree rebase ostree-unverified-registry:ghcr.io/calamityfox/deca`
+`rpm-ostree rebase ostree-unverified-registry:ghcr.io/calamityfox/tokay`
 
-`bootc switch --enforce-container-sigpolicy ghcr.io/calamityfox/deca`
+`bootc switch --enforce-container-sigpolicy ghcr.io/calamityfox/tokay`
 
 <br>
 
 ## ISO builds
 
 ISO builds will come at some point, \
-but I'm focusing on making **deca** actually work. \
-Follow [#6](https://github.com/CalamityFox/deca/issues/6) for updates.
+but I'm focusing on making ***tokay*** actually work. \
+Follow [#6](https://github.com/CalamityFox/tokay/issues/6) for updates.
 
 <br>
 
 ## Bug reporting
 
-If you find any bugs or issues in **deca**, please [report them!](https://github.com/CalamityFox/deca/issues) \
+If you find any bugs or issues in ***tokay***, please [report them!](https://github.com/CalamityFox/tokay/issues) \
 For urgent security disclosures you can also send me an email, \
 and optionally encrypt your message with my [age](https://github.com/FiloSottile/age) [`public key`](misc/age.pub):
 
@@ -80,8 +82,8 @@ and optionally encrypt your message with my [age](https://github.com/FiloSottile
 
 ## Development
 
-**deca**'s development happens at [**deca-testing**](https://github.com/CalamityFox/deca-testing). \
-When **deca-testing** reaches a stable point, \
+***tokay***'s development happens at [**tokay-testing**](https://github.com/CalamityFox/tokay-testing). \
+When ***tokay-testing*** reaches a stable point, \
 it's changes are pushed to the main repo.
 
 <br>
