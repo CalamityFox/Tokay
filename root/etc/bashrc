@@ -89,14 +89,26 @@ if [ -z "$BASHRCSOURCED" ]; then
 fi
 # vim:ts=4:sw=4
 
+# Deca
+# Disable PackageKit command-not-found error
+command_not_found_handle() {
+    # return 127
+    echo "command not found"
+}
+
 clear
 echo
-echo -e "\e[1;96m            Welcome to deca!"
-echo -e "\e[1;96m          --------------------"
-echo -e "\e[1;96m        update | update system + apps, reboot"
-echo -e "\e[1;96m      rollback | boot previous ostree update"
-echo -e "\e[1;96m        backup | backup home folder with age"
+echo -e "\e[1;96m              Welcome to Tokay!"
+echo -e "\e[1;96m            ––––––––––––––––––––"
+echo -e "\e[1;92m          update\e[1;96m system and applications"
+echo -e "\e[1;92m        rollback\e[1;96m to previous deployment"
+echo -e "\e[1;92m          mirror\e[1;96m 'home/$(whoami)' with rsync"
+echo -e "\e[1;92m          export\e[1;96m data with age \e[0m"
 echo
-alias 'update'="set -eou pipefail && flatpak update --noninteractive && rpm-ostree update --reboot"
-alias 'rollback'="set -eou pipefail && rpm-ostree rollback --reboot"
-alias 'backup'="/usr/share/deca/scripts/age-backup.sh"
+
+DATE=$(date +%Y%m%d%H%M%S)
+
+alias 'update'=/usr/share/tokay/update.sh
+alias 'rollback'=/usr/share/tokay/rollback.sh
+alias 'mirror'=/usr/share/tokay/mirror.sh
+alias 'export'=/usr/share/tokay/export.sh
