@@ -83,6 +83,8 @@ jobs:
             flatpak
             glibc-common
             gnome-disks
+            gnome-keyring
+            gnome-keyring-pam
             gtk-layer-shell
             gtk4-layer-shell
             iw
@@ -96,9 +98,12 @@ jobs:
             niri
             nm-connection-editor
             noctalia
+            # oo7-daemon
             openconnect
             parted
+            plymouth
             PackageKit
+            pinentry-gnome3
             rsync
             sddm
             wireless-regdb
@@ -132,6 +137,8 @@ jobs:
             )
           
           mkdir --parents "${DIRECTORIES[@]}"
+          echo "NAME="Tokay $(date +%Y%m%d%H%M%S)"" \
+            > /usr/lib/os-release
           
           #rsync \
           #  --recursive \

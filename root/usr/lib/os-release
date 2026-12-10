@@ -1,0 +1,8 @@
+NAME="Tokay"
+VERSION="45 (Forty Five)"
+RELEASE_TYPE=stable
+ID=tokay
+VERSION_ID=45
+VERSION_CODENAME=""
+PRETTY_NAME="Tokay 45 (Forty Five)"
+DEFAULT_HOSTNAME="tokay"

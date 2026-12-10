@@ -108,7 +108,7 @@ echo
 
 DATE=$(date +%Y%m%d%H%M%S)
 
-alias 'update'=/usr/share/tokay/update.sh
-alias 'rollback'=/usr/share/tokay/rollback.sh
-alias 'mirror'=/usr/share/tokay/mirror.sh
-alias 'export'=/usr/share/tokay/export.sh
+alias 'update'=/usr/share/tokay/scripts/update.sh
+alias 'rollback'=/usr/share/tokay/scripts/rollback.sh
+alias 'mirror'=/usr/share/tokay/scripts/mirror.sh
+alias 'export'=/usr/share/tokay/scripts/export.sh
