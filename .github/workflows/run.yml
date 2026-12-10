@@ -160,6 +160,10 @@ jobs:
           
           printf '[Flatpak Preinstall %s]\nInstall=true\n\n' \
             "${FLATPAKS[@]}" > /usr/share/flatpak/preinstall.d/tokay.preinstall
+            
+          printf '%s\n' \
+            "${FLATPAKS[@]}" \
+            > /usr/share/tokay/flatpaks.txt
           
           export FLATPAK_SYSTEM_DIR=/tmp/flatpak
           flatpak remote-modify \

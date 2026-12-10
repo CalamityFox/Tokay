@@ -102,6 +102,7 @@ echo -e "\e[1;96m              Welcome to Tokay!"
 echo -e "\e[1;96m            ––––––––––––––––––––"
 echo -e "\e[1;92m          update\e[1;96m system and applications"
 echo -e "\e[1;92m        rollback\e[1;96m to previous deployment"
+echo -e "\e[1;92m         refresh\e[1;96m system defaults \e[0m"
 echo -e "\e[1;92m          mirror\e[1;96m 'home/$(whoami)' with rsync"
 echo -e "\e[1;92m          export\e[1;96m data with age \e[0m"
 echo
@@ -110,5 +111,6 @@ DATE=$(date +%Y%m%d%H%M%S)
 
 alias 'update'=/usr/share/tokay/scripts/update.sh
 alias 'rollback'=/usr/share/tokay/scripts/rollback.sh
+alias 'refresh'=/usr/share/tokay/scripts/refresh.sh
 alias 'mirror'=/usr/share/tokay/scripts/mirror.sh
 alias 'export'=/usr/share/tokay/scripts/export.sh
