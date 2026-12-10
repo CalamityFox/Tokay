@@ -38,30 +38,28 @@ TYPE STUFF HERE SOON
 
 ## Installation
 
-You can [rebase](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rebasing) to **Tokay** from any [rpm-ostree](https://coreos.github.io/rpm-ostree) or [bootc](https://bootc.dev) system. \
-Apps and data stored in `/home` persists across deployments.
+### Rebasing
 
-> Rebasing with rpm-ostree is required to [layer](https://docs.fedoraproject.org/en-US/iot/adding-layered) packages, \
-> though [bootc *may* replace rpm-ostree](https://discussion.fedoraproject.org/t/why-replace-ostree-with-bootc-doesnt-ostree-do-its-job-well/147103/3) in Fedora images someday:
+You can [rebase](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rebasing) to **Tokay** from any existing [`rpm-ostree`](https://coreos.github.io/rpm-ostree) system. \
+Apps and data stored in `/home` persist across deployments.
 
-<br>
-
-### Rebasing with OSTree
-
-With OSTree you can [pin your current deployment](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#pinning-and-cleaning-deployments), \
-to ensure you have a working state to [rollback](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rolling-back) to:
+You can [pin your current deployment](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#pinning-and-cleaning-deployments), \
+to ensure you have a working state to [rollback](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rolling-back) to.
 
 `sudo ostree admin pin 0` \
 `rpm-ostree rebase --reboot ostree-unverified-registry:ghcr.io/calamityfox/tokay:latest`
 
 <br>
 
-### Rebasing with BOOTC
+***Experimental: Rebasing with [`bootc`](https://bootc.dev):***
 
-BOOTC doesn't support deployment pinning, \
-so just rebase normally:
+It's possible that [`bootc` will replace `rpm-ostree`](https://discussion.fedoraproject.org/t/why-replace-ostree-with-bootc-doesnt-ostree-do-its-job-well/147103/3) at some point. \
+You can rebase from a BOOTC system directly:
 
 `bootc switch --apply --enforce-container-sigpolicy ghcr.io/calamityfox/tokay:latest`
+
+> `bootc` doesn't currently support [layering packages](https://docs.fedoraproject.org/en-US/iot/adding-layered),
+> nor [deployment pinning](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#pinning-and-cleaning-deployments)
 
 <br>
 
