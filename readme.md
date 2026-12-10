@@ -13,24 +13,26 @@ It comes with [niri-wm](https://github.com/niri-wm/niri), [noctalia-shell](https
 
 <br>
 
-## Container workflow
 
-[`run.yml`](.github/workflows/run.yml) pulls [fedora-bootc](quay.io/fedora/fedora-bootc) and builds it with [Buildah](https://buildah.io/) using the `tokaymake`. \
-It's then rechunked with [Chunkah](https://github.com/coreos/chunkah) and pushed to GitHub's [Container Registry](https://github.blog/news-insights/product-news/introducing-github-container-registry), \
-and signed with my [Cosign](https://github.com/sigstore/cosign) [`public key`](misc/cosign.pub) to verify the authenticity of the uploaded image.
-
-<br>
 
 ## Preinstalled software
 
 Fedora-bootc images don't contain any graphical apps, \
 so all that are included with **Tokay** are packaged as [Flatpaks](https://flatpak.org/).
 
+See the `FLATPAKS` array in the [`run.yml`](.github/workflows/run.yml).
+
 <br>
 
 ## App configuration
 
-MORE TEXT
+TYPE STUFF HERE SOON
+
+<br>
+
+### Accessibility
+
+TYPE STUFF HERE SOON
 
 <br>
 
@@ -39,30 +41,31 @@ MORE TEXT
 You can [rebase](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rebasing) to **Tokay** from any [rpm-ostree](https://coreos.github.io/rpm-ostree) or [bootc](https://bootc.dev) system. \
 Apps and data stored in `/home` persists across deployments.
 
-You should also [pin your current OSTree deployment](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#pinning-and-cleaning-deployments). \
-This ensures that if you run into any issues with **Tokay**, \
-you can just [roll back](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rolling-back) to your previous deployment:
-
-`sudo ostree admin pin 0`
-
-> [!NOTE]
-> Deployment pinning doesn't work on bootc-only systems
-
-<br>
-
-Then either rebase with rpm-ostree, or with bootc.
 > Rebasing with rpm-ostree is required to [layer](https://docs.fedoraproject.org/en-US/iot/adding-layered) packages, \
 > though [bootc *may* replace rpm-ostree](https://discussion.fedoraproject.org/t/why-replace-ostree-with-bootc-doesnt-ostree-do-its-job-well/147103/3) in Fedora images someday:
 
 <br>
 
-`rpm-ostree rebase ostree-unverified-registry:ghcr.io/calamityfox/tokay`
+### Rebasing with OSTree
 
-`bootc switch --enforce-container-sigpolicy ghcr.io/calamityfox/tokay`
+With OSTree you can [pin your current deployment](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#pinning-and-cleaning-deployments), \
+to ensure you have a working state to [rollback](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rolling-back) to:
+
+`sudo ostree admin pin 0` \
+`rpm-ostree rebase --reboot ostree-unverified-registry:ghcr.io/calamityfox/tokay:latest`
 
 <br>
 
-## ISO builds
+### Rebasing with BOOTC
+
+BOOTC doesn't support deployment pinning, \
+so just rebase normally:
+
+`bootc switch --apply --enforce-container-sigpolicy ghcr.io/calamityfox/tokay:latest`
+
+<br>
+
+### ISO builds
 
 ISO builds will come at some point, \
 but I'm focusing on making **Tokay** actually work. \
@@ -70,7 +73,10 @@ Follow [#6](https://github.com/CalamityFox/Tokay/issues/6) for updates.
 
 <br>
 
-## Bug reporting
+
+## Development
+
+### Bug reporting
 
 If you find any bugs or issues in **Tokay**, please [report them!](https://github.com/CalamityFox/Tokay/issues) \
 For urgent security disclosures you can also send me an email, \
@@ -80,15 +86,26 @@ and optionally encrypt your message with my [age](https://github.com/FiloSottile
 
 <br>
 
-## Development
+### [`run.yml`](.github/workflows/run.yml) workflow
 
-**Tokay**'s development happens at [**Tokay-testing**](https://github.com/CalamityFox/Tokay-testing). \
-When **Tokay-testing** reaches a stable point, \
-it's changes are pushed to the main repo.
+**Tokay** pulls [fedora-bootc:latest](quay.io/fedora/fedora-bootc) and builds it with [Buildah](https://buildah.io/) using the `tokaymake`. \
+It's then rechunked with [Chunkah](https://github.com/coreos/chunkah) and pushed to GitHub's [Container Registry](https://github.blog/news-insights/product-news/introducing-github-container-registry), \
+and signed with my [Cosign](https://github.com/sigstore/cosign) [`public key`](misc/cosign.pub) to verify the authenticity of the uploaded image.
 
 <br>
 
-## AI policy
+### [`tag.yml`](.github/workflows/tag.yml) workflow
+
+Changes to **Tokay** are pushed to `tokay:unstable`, \
+where I test them to ensure nothing is broken.
+
+When a `tokay:unstable` version reaches a stable point, \
+I manually promote it to `tokay:latest`, \
+so users can update to it.
+
+<br>
+
+### AI policy
 
 LLMs have led to [mass deforestation](https://www.theguardian.com/environment/ng-interactive/2026/oct/22/finland-google-felling-trees-datacentre), [cognitive debt](https://www.media.mit.edu/publications/your-brain-on-chatgpt), \
 and pushed people to commit [murders and suicides](https://en.wikipedia.org/wiki/Deaths_linked_to_chatbots). 
