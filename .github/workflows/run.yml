@@ -158,31 +158,31 @@ jobs:
             --exclude=waybar \
             "${PACKAGES[@]}"
           
-          printf '[Flatpak Preinstall %s]\nInstall=true\n\n' \
-            "${FLATPAKS[@]}" > /usr/share/flatpak/preinstall.d/tokay.preinstall
+          #printf '[Flatpak Preinstall %s]\nInstall=true\n\n' \
+          #  "${FLATPAKS[@]}" > /usr/share/flatpak/preinstall.d/tokay.preinstall
             
           printf '%s\n' \
             "${FLATPAKS[@]}" \
             > /usr/share/tokay/flatpaks.txt
           
-          export FLATPAK_SYSTEM_DIR=/tmp/flatpak
-          flatpak remote-modify \
-            --collection-id=org.flathub.Stable flathub
+          #export FLATPAK_SYSTEM_DIR=/tmp/flatpak
+          #flatpak remote-modify \
+          #  --collection-id=org.flathub.Stable flathub
           # chmod u+s /usr/bin/bwrap
           
-          flatpak install \
-            --noninteractive \
-            --system \
-            flathub \
-            "${FLATPAKS[@]}"
+          #flatpak install \
+          #  --noninteractive \
+          #  --system \
+          #  flathub \
+          #  "${FLATPAKS[@]}"
             
-          flatpak create-usb \
-            /usr/share/tokay/flatpak/ \
-            "${FLATPAKS[@]}"
+          #flatpak create-usb \
+          #  /usr/share/tokay/flatpak/ \
+          #  "${FLATPAKS[@]}"
             
-          systemctl enable tokay-flatpaks.service
+          #systemctl enable tokay-flatpaks.service
           systemctl enable earlyoom
-          rm -rf /tmp/flatpak
+          #rm -rf /tmp/flatpak
           
           bootc container lint
 
