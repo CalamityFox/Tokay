@@ -11,9 +11,9 @@
 
 ## Interface
 
-![Screenshot showing the LibreWolf browser and Foliate e-book reader in split-screen](misc/image.png)
+![Screenshot showing the LibreWolf browser and Foliate e-book reader in split-screen](misc/screenshot.png)
 
-**Tokay** uses the [Niri](https://github.com/niri-wm/niri) window manager with the [Noctalia](https://noctalia.dev/shell) shell, configured to be as space- and resource-efficient as possible. Unnecessary borders, rounded corners and flashy animations are removed and in lieu of a square windows, a compact sidebar, and a desktop that runs on a computer with four gigabytes of memory.
+**Tokay** uses the [Niri](https://github.com/niri-wm/niri) scrolling window manager with the [Noctalia](https://noctalia.dev/shell) shell, configured to be as space- and resource-efficient as possible. Unnecessary borders, rounded corners and flashy animations are removed and in lieu of square windows, a compact sidebar, and a desktop that runs on four gigabytes of memory.
 
 <br>
 
