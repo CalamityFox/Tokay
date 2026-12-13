@@ -137,8 +137,8 @@ jobs:
             )
           
           mkdir --parents "${DIRECTORIES[@]}"
-          echo "NAME="Tokay $(date +%Y%m%d%H%M%S)"" \
-            > /usr/lib/os-release
+          #echo "NAME="Tokay $(date +%Y%m%d%H%M%S)"" \
+          #  > /usr/lib/os-release
           
           #rsync \
           #  --recursive \
