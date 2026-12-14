@@ -39,7 +39,9 @@ TYPE STUFF HERE
 
 You can [rebase](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rebasing) to **Tokay** from any existing [boot**c**](https://bootc.dev)/[RPM-OSTree](https://coreos.github.io/rpm-ostree) system. Your data in `/home`, including Flatpak apps, persist across deployments.
 
-`bootc switch --apply --enforce-container-sigpolicy ghcr.io/calamityfox/tokay:latest`
+`bootc switch --apply ghcr.io/calamityfox/tokay:latest`
+
+> The first rebase is not verified since my Cosign key isn't installed yet, but all future upgrades are automatically verified against [`/usr/share/tokay/cosign.pub`](root/usr/share/tokay/cosign.pub)
 
 <br>
 
@@ -50,10 +52,10 @@ If you with to be able to [pin your current deployment](https://docs.fedoraproje
 sudo ostree admin pin 0
 rpm-ostree rebase --reboot ostree-unverified-registry:ghcr.io/calamityfox/tokay:latest
 
-# Optional: rebase again to signed image:
+# Optional: rebase again to signed image after booting from unsigned:
 rpm-ostree rebase ostree-image-signed:docker://ghcr.io/calamityfox/tokay:latest
 ```
-> rebasing directly from a different OSTree install to tokay-signed will fail since my Cosign key isn't installed yet. 
+> Unlike with boot**c**, OSTree doesn't automatically follow [`/etc/containers/policy.json`](root/etc/containers/policy.json) so you have to manually rebase to the signed image, after which all updates are verified.
 
 <br>
 
