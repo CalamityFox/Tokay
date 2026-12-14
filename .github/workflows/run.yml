@@ -137,8 +137,10 @@ jobs:
             )
           
           mkdir --parents "${DIRECTORIES[@]}"
-          #echo "NAME="Tokay $(date +%Y%m%d%H%M%S)"" \
-          #  > /usr/lib/os-release
+          echo "VERSION="$(date +%Y%m%d%H%M%S)"" \
+            >> /usr/lib/os-release
+          echo "Tokay OSTree $(date +%Y%m%d%H%M%S)" \
+            > /usr/lib/fedora-release
           
           #rsync \
           #  --recursive \
