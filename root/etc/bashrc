@@ -97,8 +97,8 @@ fi
 #}
 DATE=$(date +%Y%m%d%H%M%S)
 
-alias 'run-update'="/usr/share/tokay/scripts/update.sh"
-alias 'run-rollback'="/usr/share/tokay/scripts/rollback.sh"
+alias 'run-update'="set -eou pipefail && flatpak update --noninteractive && bootc upgrade"
+alias 'run-rollback'="bootc rollback --apply"
 alias 'run-refresh'="/usr/share/tokay/scripts/refresh.sh"
 alias 'run-mirror'="/usr/share/tokay/scripts/mirror.sh"
 alias 'run-export'="/usr/share/tokay/scripts/export.sh"
