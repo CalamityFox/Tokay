@@ -37,7 +37,7 @@ TYPE STUFF HERE
 
 ### Rebasing
 
-You can [rebase](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rebasing) to **Tokay** from any existing [boot**c**](https://bootc.dev)/[RPM-OSTree](https://coreos.github.io/rpm-ostree) system. Apps and data stored in */home* persist across deployments:
+You can [rebase](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rebasing) to **Tokay** from any existing [boot**c**](https://bootc.dev)/[RPM-OSTree](https://coreos.github.io/rpm-ostree) system. Your data in `/home`, including Flatpak apps, persist across deployments.
 
 `bootc switch --apply --enforce-container-sigpolicy ghcr.io/calamityfox/tokay:latest`
 
