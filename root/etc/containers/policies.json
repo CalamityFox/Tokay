@@ -9,7 +9,7 @@
             "ghcr.io/calamityfox": [
                 {
                     "type": "sigstoreSigned",
-                    "keyPath": "/etc/pki/sigstore/tokay.pub",
+                    "keyPath": "/usr/share/tokay/cosign.pub",
                     "signedIdentity": { "type": "matchRepository" }
                 }
             ],
