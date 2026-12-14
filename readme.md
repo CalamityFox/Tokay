@@ -37,28 +37,29 @@ TYPE STUFF HERE
 
 ### Rebasing
 
-You can [rebase](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rebasing) to **Tokay** from any existing [`rpm-ostree`](https://coreos.github.io/rpm-ostree) system. Apps and data stored in `/home` persist across deployments. You can [pin your current deployment](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#pinning-and-cleaning-deployments), to ensure you have a working state to [rollback](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rolling-back) to.
-
-```
-sudo ostree admin pin 0
-rpm-ostree rebase --reboot ostree-unverified-registry:ghcr.io/calamityfox/tokay:latest
-```
-
-<br>
-
-***Experimental: Rebasing with [`bootc`](https://bootc.dev):***
-
-It's possible that [`bootc` will replace `rpm-ostree`](https://discussion.fedoraproject.org/t/why-replace-ostree-with-bootc-doesnt-ostree-do-its-job-well/147103/3) at some point. You can rebase from a BOOTC system directly:
+You can [rebase](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rebasing) to **Tokay** from any existing [boot**c**](https://bootc.dev)/[RPM-OSTree](https://coreos.github.io/rpm-ostree) system. Apps and data stored in */home* persist across deployments:
 
 `bootc switch --apply --enforce-container-sigpolicy ghcr.io/calamityfox/tokay:latest`
 
-> `bootc` doesn't currently support [layering packages](https://docs.fedoraproject.org/en-US/iot/adding-layered), nor [deployment pinning](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#pinning-and-cleaning-deployments)
+<br>
+
+### Fallback: rebasing with OSTree
+
+If you with to be able to [pin your current deployment](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#pinning-and-cleaning-deployments), or want to [layer packages](https://docs.fedoraproject.org/en-US/iot/adding-layered), you can rebase with RPM-OSTree directly. However, it's possible that [boot**c** will replace OSTree entirely](https://discussion.fedoraproject.org/t/why-replace-ostree-with-bootc-doesnt-ostree-do-its-job-well/147103/3) at some point.
+```
+sudo ostree admin pin 0
+rpm-ostree rebase --reboot ostree-unverified-registry:ghcr.io/calamityfox/tokay:latest
+
+# Optional: rebase again to signed image:
+rpm-ostree rebase ostree-image-signed:docker://ghcr.io/calamityfox/tokay:latest
+```
+> rebasing directly from a different OSTree install to tokay-signed will fail since my Cosign key isn't installed yet. 
 
 <br>
 
 ### ISO builds
 
-ISO builds will come at some point, but I'm focusing on making **Tokay** actually work. Follow [#6](https://github.com/CalamityFox/Tokay/issues/6) for updates.
+Full ISO builds will come at some point, but I'm focusing on making **Tokay** actually work. Follow [#6](https://github.com/CalamityFox/Tokay/issues/6) for updates.
 
 <br>
 
