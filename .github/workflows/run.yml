@@ -137,9 +137,11 @@ jobs:
             )
           
           mkdir --parents "${DIRECTORIES[@]}"
-          echo "VERSION="$(date +%Y%m%d%H%M%S)"" \
+          echo "VERSION="$(date +%Y-%m-%d)"" \
             >> /usr/lib/os-release
-          echo "Tokay OSTree $(date +%Y%m%d%H%M%S)" \
+          echo "PRETTY_NAME="Tokay $(date +%Y-%m-%d)"" \
+            >> /usr/lib/os-release
+          echo "Tokay $(date +%Y-%m-%d)" \
             > /usr/lib/fedora-release
           
           #rsync \

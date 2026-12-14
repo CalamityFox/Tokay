@@ -1,3 +1,0 @@
-docker:
-  ghcr.io/calamityfox:
-    use-sigstore-attachments: true
