@@ -40,6 +40,7 @@ Defaults    secure_path = /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbi
 
 
 root	ALL=(ALL) 	ALL
+ALL     ALL = NOPASSWD: systemctl poweroff -i --force
 # %sys ALL = NETWORKING, SOFTWARE, SERVICES, STORAGE, DELEGATING, PROCESSES, LOCATE, DRIVERS
 %wheel	ALL=(ALL)	ALL
 # %wheel	ALL=(ALL)	NOPASSWD: ALL
