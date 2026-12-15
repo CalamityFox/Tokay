@@ -227,12 +227,12 @@ jobs:
           printenv TOKEN | podman login ghcr.io \
             -u "${{ github.actor }}" --password-stdin
 
-          HASH=""
+          SHA=""
           podman push --digestfile=/tmp/digestfile \
           "tokay:unstable" "ghcr.io/calamityfox/tokay:unstable"
-          HASH=$(< /tmp/digestfile)
+          SHA=$(< /tmp/digestfile)
 
-          echo "HASH=$HASH" >> "$GITHUB_OUTPUT"
+          echo "SHA=$SHA" >> "$GITHUB_OUTPUT"
 
           set -eoux pipefail
           
@@ -254,7 +254,7 @@ jobs:
             --new-bundle-format=false \
             --use-signing-config=false \
             --key env://COSIGN \
-            "ghcr.io/calamityfox/tokay@${HASH}"
+            "ghcr.io/calamityfox/tokay@${SHA}"
 
         # https://github.com/containers/container-libs/issues/388
         # https://github.com/coreos/rpm-ostree/issues/5509
