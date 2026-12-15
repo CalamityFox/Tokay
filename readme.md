@@ -1,6 +1,6 @@
 <div align="center">
 
-[<img src="misc/tokay.svg" width="520"/>]()
+[<img src="misc/tokay.svg" width="400"/>]()
 </div>
 
 ## Hiya!
