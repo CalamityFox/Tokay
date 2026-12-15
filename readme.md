@@ -5,15 +5,15 @@
 
 ## Hiya!
 
-**Tokay** is an immutable Linux distro based on [Fedora's Atomic Desktops](https://docs.fedoraproject.org/en-US/atomic-desktops), focusing on stability and security with sensibly configured, [sandboxed](https://flatpak.org/) applications, as well as some accessibility tweaks.
+**Tokay** is a [boot**c**](https://bootc.dev) Linux distro focusing on stability and reliability with sensibly configured, [sandboxed](https://flatpak.org/) applications, as well as some accessibility tweaks.
 
 <br>
 
 ## Interface
 
-![Screenshot showing the LibreWolf browser and Foliate e-book reader in split-screen](misc/screenshots.png)
+![Picture of two screenshots that slightly overlap each other. The top-left image shows the desktop with the LibreWolf browser and Foliate e-book reader in split-screen. The bottom-right image shows the lock screen with a solid blue background.](misc/screenshots.png)
 
-**Tokay** uses the [Niri](https://github.com/niri-wm/niri) scrolling window manager with the [Noctalia](https://noctalia.dev/shell) shell, configured to be as space- and resource-efficient as possible. Unnecessary borders, rounded corners and flashy animations are removed and in lieu of square windows, a compact sidebar, and a desktop that runs on four gigabytes of memory.
+**Tokay** uses the [niri](https://github.com/niri-wm/niri) scrolling window manager with the [noctalia](https://noctalia.dev/shell) shell, configured to be as space- and resource-efficient as possible. Unnecessary borders, rounded corners and flashy animations are removed and in lieu of square windows, a compact sidebar, and a desktop that runs on four gigabytes of memory.
 
 <br>
 
