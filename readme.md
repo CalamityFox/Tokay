@@ -5,7 +5,7 @@
 
 ## Hiya!
 
-**Tokay** is a [boot**c**](https://bootc.dev) Linux distro focusing on stability and reliability with sensibly configured, [sandboxed](https://flatpak.org/) applications, as well as some accessibility tweaks.
+**Tokay** is a [boot**c**](https://bootc.dev) Linux image focusing on stability and reliability with sensibly configured, [sandboxed](https://flatpak.org/) applications, as well as some accessibility tweaks.
 
 <br>
 
