@@ -58,59 +58,59 @@ jobs:
           df -h /
           
           cat <<'yEND' > yMAKE
-          FROM quay.io/fedora/fedora-bootc:latest
-          COPY root /
+            FROM quay.io/fedora/fedora-bootc:latest
+            COPY root /
 
-          RUN <<-'yRUN' sh
-          set -eoux pipefail
+            RUN <<-'yRUN' sh
+            set -eoux pipefail
           
-            yDIRECTORY=(
-              /usr/share/$yIMAGE
-              /usr/share/$yIMAGE/flatpak
-              /usr/share/flatpak/preinstall.d
-              )
+              yDIRECTORY=(
+                /usr/share/$yIMAGE
+                /usr/share/$yIMAGE/flatpak
+                /usr/share/flatpak/preinstall.d
+                )
             
-            yREPO=(
-              --from-repofile=https://repo.librewolf.net/librewolf.repo
-              )
+              yREPO=(
+                --from-repofile=https://repo.librewolf.net/librewolf.repo
+                )
             
-            yPACKAGE=(
-              --exclude=alacritty,fuzzel,rygel,swaylock,waybar
+              yPACKAGE=(
+                --exclude=alacritty,fuzzel,rygel,swaylock,waybar
             
-              niri noctalia plasma-login-manager
+                niri noctalia plasma-login-manager
             
-              ark calibre dolphin dragonplayer filelight gwenview kate
-              kclock kde-connect kde-partitionmanager keepassxc kget
-              kleopatra koko konsole ktorrent librewolf libreoffice-writer
-              libreoffice-impress libreoffice-calc marknote okular
-              thunderbird torbrowser-launcher
+                ark calibre dolphin dragonplayer filelight gwenview kate
+                kclock kde-connect kde-partitionmanager keepassxc kget
+                kleopatra koko konsole ktorrent librewolf libreoffice-writer
+                libreoffice-impress libreoffice-calc marknote okular
+                thunderbird torbrowser-launcher
             
-              age borgbackup openconnect parted rsync
+                age borgbackup openconnect parted rsync
             
-              'b43*' earlyoom flatpak glibc-common gtk-layer-shell
-              gtk4-layer-shell kwallet 'iw*' 'NetworkManager*'
-              nm-connection-editor PackageKit pinentry-gnome3 plymouth
-              wireless-regdb wpa_supplicant 'xdg-desktop-portal*'
-              xdg-user-dirs zenity
-              )
+                'b43*' earlyoom flatpak glibc-common gtk-layer-shell
+                gtk4-layer-shell kwallet 'iw*' 'NetworkManager*'
+                nm-connection-editor PackageKit pinentry-gnome3 plymouth
+                wireless-regdb wpa_supplicant 'xdg-desktop-portal*'
+                xdg-user-dirs zenity
+                )
 
-            ySERVICE=(
-              earlyoom NetworkManager plasma-login-manager
-              )
-            
-            mkdir --parents "$${yDIRECTORY[@]}"
-            dnf5 config-manager addrepo "$${yREPO[@]}"            
-            dnf5 install --assumeyes "$${yPACKAGE[@]}"
-            systemctl enable "$${ySERVICE[@]}"
+              ySERVICE=(
+                earlyoom NetworkManager plasma-login-manager
+                )
+
+              mkdir --parents "$${yDIRECTORY[@]}"
+              dnf5 config-manager addrepo "$${yREPO[@]}"            
+              dnf5 install --assumeyes "$${yPACKAGE[@]}"
+              systemctl enable "$${ySERVICE[@]}"
           
-            echo "VERSION=$yDATE" \
-              >> /usr/lib/os-release
-            echo "PRETTY_NAME="$yIMAGE $yDATE"" \
-              >> /usr/lib/os-release
-            echo "$yIMAGE $yDATE" \
-              > /usr/lib/fedora-release
+              echo "VERSION=$yDATE" \
+                >> /usr/lib/os-release
+              echo "PRETTY_NAME="$yIMAGE $yDATE"" \
+                >> /usr/lib/os-release
+              echo "$yIMAGE $yDATE" \
+                > /usr/lib/fedora-release
  
-            bootc container lint
+              bootc container lint
             yRUN
           yEND
 
