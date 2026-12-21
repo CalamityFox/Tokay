@@ -57,146 +57,68 @@ jobs:
           podman system prune --all --force || true
           df -h /
           
-          # sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-          
-          cat <<'EOF' >> tokaymake
-          
+          cat <<'yEND' > yMAKE
           FROM quay.io/fedora/fedora-bootc:latest
           COPY root /
-          
-          RUN <<-'EOT' sh
+
+          RUN <<-'yRUN' sh
           set -eoux pipefail
           
-          DIRECTORIES=(
-            /usr/share/tokay
-            /usr/share/tokay/flatpak
-            /usr/share/flatpak/preinstall.d
-            )
-          
-          PACKAGES=(
-            age
-            b43-fwcutter
-            b43-openfwwf
-            borgbackup
-            earlyoom
-            file-roller
-            flatpak
-            glibc-common
-            gnome-disks
-            gnome-keyring
-            gnome-keyring-pam
-            gtk-layer-shell
-            gtk4-layer-shell
-            iw
-            iwlbluetooth-firmware
-            iwlegacy-firmware
-            iwlwifi-dvm-firmware
-            iwlwifi-mld-firmware
-            iwlwifi-mvm-firmware
-            nautilus
-            NetworkManager-wifi
-            niri
-            nm-connection-editor
-            noctalia
-            # oo7-daemon
-            openconnect
-            parted
-            plymouth
-            PackageKit
-            pinentry-gnome3
-            rsync
-            sddm
-            wireless-regdb
-            wpa_supplicant
-            xdg-desktop-portal
-            xdg-desktop-portal-gtk
-            xdg-user-dirs
-            zenity
-            )
-           
-          FLATPAKS=(
-            app.devsuite.Ptyxis
-            app.drey.Warp
-            com.github.tchx84.Flatseal
-            com.toolstack.Folio
-            de.haeckerfelix.Fragments
-            io.github.kolunmi.Bazaar
-            io.gitlab.librewolf-community
-            org.gnome.Loupe
-            org.gnome.Papers
-            org.gnome.Shotwell
-            org.gnome.Showtime
-            org.gnome.TextEditor
-            org.gnome.World.PikaBackup
-            org.gnome.World.Secrets
-            org.gnome.gitlab.cheywood.Pulp
-            org.libreoffice.LibreOffice
-            org.mozilla.thunderbird
-            org.signal.Signal
-            page.kramo.Sly
-            )
-          
-          mkdir --parents "${DIRECTORIES[@]}"
-          echo "VERSION="$(date +%Y-%m-%d)"" \
-            >> /usr/lib/os-release
-          echo "PRETTY_NAME="Tokay $(date +%Y-%m-%d)"" \
-            >> /usr/lib/os-release
-          echo "Tokay $(date +%Y-%m-%d)" \
-            > /usr/lib/fedora-release
-          
-          #rsync \
-          #  --recursive \
-          #  --executability \
-          #  --links \
-          #  --mkpath \
-          #  --perms \
-          #  --times \
-          #  --xattrs \
-          #  /tokayroot/ /
-           
-          dnf5 install --assumeyes \
-            --exclude=alacritty \
-            --exclude=fuzzel \
-            --exclude=rygel \
-            --exclude=swaylock \
-            --exclude=waybar \
-            "${PACKAGES[@]}"
-          
-          #printf '[Flatpak Preinstall %s]\nInstall=true\n\n' \
-          #  "${FLATPAKS[@]}" > /usr/share/flatpak/preinstall.d/tokay.preinstall
+            yDIRECTORY=(
+              /usr/share/$yIMAGE
+              /usr/share/$yIMAGE/flatpak
+              /usr/share/flatpak/preinstall.d
+              )
             
-          printf '%s\n' \
-            "${FLATPAKS[@]}" \
-            > /usr/share/tokay/flatpaks.txt
-          
-          #export FLATPAK_SYSTEM_DIR=/tmp/flatpak
-          #flatpak remote-modify \
-          #  --collection-id=org.flathub.Stable flathub
-          # chmod u+s /usr/bin/bwrap
-          
-          #flatpak install \
-          #  --noninteractive \
-          #  --system \
-          #  flathub \
-          #  "${FLATPAKS[@]}"
+            yREPO=(
+              --from-repofile=https://repo.librewolf.net/librewolf.repo
+              )
             
-          #flatpak create-usb \
-          #  /usr/share/tokay/flatpak/ \
-          #  "${FLATPAKS[@]}"
+            yPACKAGE=(
+              --exclude=alacritty,fuzzel,rygel,swaylock,waybar
             
-          #systemctl enable tokay-flatpaks.service
-          systemctl enable earlyoom
-          #rm -rf /tmp/flatpak
-          
-          bootc container lint
+              niri noctalia plasma-login-manager
+            
+              ark calibre dolphin dragonplayer filelight gwenview kate
+              kclock kde-connect kde-partitionmanager keepassxc kget
+              kleopatra koko konsole ktorrent librewolf libreoffice-writer
+              libreoffice-impress libreoffice-calc marknote okular
+              thunderbird torbrowser-launcher
+            
+              age borgbackup openconnect parted rsync
+            
+              'b43*' earlyoom flatpak glibc-common gtk-layer-shell
+              gtk4-layer-shell kwallet 'iw*' 'NetworkManager*'
+              nm-connection-editor PackageKit pinentry-gnome3 plymouth
+              wireless-regdb wpa_supplicant 'xdg-desktop-portal*'
+              xdg-user-dirs zenity
+              )
 
-          EOT
-          EOF
+            ySERVICE=(
+              earlyoom NetworkManager plasma-login-manager
+              )
+            
+            mkdir --parents "$${yDIRECTORY[@]}"
+            dnf5 config-manager addrepo "$${yREPO[@]}"            
+            dnf5 install --assumeyes "$${yPACKAGE[@]}"
+            systemctl enable "$${ySERVICE[@]}"
+          
+            echo "VERSION=$yDATE" \
+              >> /usr/lib/os-release
+            echo "PRETTY_NAME="$yIMAGE $yDATE"" \
+              >> /usr/lib/os-release
+            echo "$yIMAGE $yDATE" \
+              > /usr/lib/fedora-release
+ 
+            bootc container lint
+            yRUN
+          yEND
+
           
           buildah bud \
             --pull=newer \
             --tag "tokay:unstable" \
-            --file tokaymake .
+            --file yMAKE .
 
           WORKDIR="$(mktemp -d ./tokay_chunkah_XXXXXX)"
           WORKDIR="$(realpath "$WORKDIR")"
@@ -213,7 +135,7 @@ jobs:
             build \
             --verbose \
             --compressed \
-            --max-layers 4096 \
+            --max-layers 1000 \
             --prune /sysroot/ \
             --label ostree.commit- --label ostree.final-diffid- \
             --config /chunkah-config.json \
