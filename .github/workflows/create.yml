@@ -88,7 +88,7 @@ jobs:
           yPACKAGE=(
             --exclude=alacritty,fuzzel,rygel,swaylock,waybar
 
-            niri noctalia
+            niri noctalia sddm
 
             ark calibre dolphin dragonplayer filelight gwenview kate
             kclock kde-connect kde-partitionmanager keepassxc kget
@@ -101,13 +101,13 @@ jobs:
             'b43*' earlyoom flatpak glibc-common gtk-layer-shell
             gtk4-layer-shell kwallet 'iw*' 'NetworkManager*'
             nm-connection-editor PackageKit pinentry-gnome3
-            plasma-login-manager 'plymouth*' wireless-regdb
+            'plymouth*' wireless-regdb
             wpa_supplicant 'xdg-desktop-portal*'
             xdg-user-dirs zenity
             )
 
           ySERVICE=(
-            earlyoom NetworkManager plasmalogin.service
+            earlyoom NetworkManager sddm
             )
 
           mkdir --parents "${yDIRECTORY[@]}"
@@ -123,6 +123,7 @@ jobs:
             "$yDATE" "Tokay" "$yDATE" \
             >> /usr/lib/os-release
 
+          dracut -f
           bootc container lint
           yRUN
           yEND
@@ -150,7 +151,7 @@ jobs:
             build \
             --verbose \
             --compressed \
-            --max-layers 1000 \
+            --max-layers 2048 \
             --prune /sysroot/ \
             --label ostree.commit- --label ostree.final-diffid- \
             --config /chunkah-config.json \
@@ -171,8 +172,6 @@ jobs:
           SHA=$(< /tmp/digestfile)
 
           echo "SHA=$SHA" >> "$GITHUB_OUTPUT"
-
-          set -eoux pipefail
           
           cd "$(mktemp -d)"
           
