@@ -25,6 +25,13 @@ jobs:
       contents: read
       packages: write
 
+    env:
+      yIMAGE: tokay
+      yUSER: calamityfox
+      yREPO: https://github.com/CalamityFox/Tokay
+      yREGISTRY: ghcr.io/calamityfox/tokay
+      yTAG: unstable
+
     steps:
       - name: run.yml
         if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
@@ -33,6 +40,7 @@ jobs:
           COSIGN: ${{ secrets.COSIGN }}
         run: |
           set -eoux pipefail
+          echo "yDATE=$(date -u +%Y%m%d)" >> "$GITHUB_ENV"
           cd "$GITHUB_WORKSPACE"
           git config --global init.defaultBranch main
           git init
@@ -41,7 +49,7 @@ jobs:
             basic $(printf 'x-access-token:%s' \
             "$TOKEN" | base64 -w0)" \
             fetch --depth=1 \
-            "https://github.com/CalamityFox/Tokay.git" \
+            "$yREPO.git" \
             "$GITHUB_SHA"
 
           git checkout FETCH_HEAD
@@ -59,13 +67,13 @@ jobs:
 
           cat <<'yEND' > yMAKE
           FROM quay.io/fedora/fedora-bootc:latest
+          ARG yIMAGE
+          ARG yDATE
           COPY root /
 
           RUN <<'yRUN' sh
           set -eoux pipefail
-          
-          yIMAGE=tokay
-          yDATE="$(date +%Y%m%d)"
+          yDATE="$(date -u +%Y%m%d)"
 
           yDIRECTORY=(
             /usr/share/$yIMAGE
@@ -92,7 +100,7 @@ jobs:
 
             'b43*' earlyoom flatpak glibc-common gtk-layer-shell
             gtk4-layer-shell kwallet 'iw*' 'NetworkManager*'
-            nm-connection-editor PackageKit pinentry-gnome3 plymouth
+            nm-connection-editor PackageKit pinentry-gnome3 'plymouth*'
             wireless-regdb wpa_supplicant 'xdg-desktop-portal*'
             xdg-user-dirs zenity
             )
@@ -106,12 +114,12 @@ jobs:
           dnf5 install --assumeyes "${yPACKAGE[@]}"
           systemctl enable "${ySERVICE[@]}"
 
-          echo "VERSION=$yDATE" \
-            >> /usr/lib/os-release
-          echo "PRETTY_NAME=\"$yIMAGE $yDATE\"" \
-            >> /usr/lib/os-release
-          echo "$yIMAGE $yDATE" \
+          printf '%s %s\n' "$yIMAGE" "$yDATE" \
             > /usr/lib/fedora-release
+            
+          printf 'VERSION=%s\nPRETTY_NAME="%s %s"\n' \
+            "$yDATE" "$yIMAGE" "$yDATE" \
+            >> /usr/lib/os-release
 
           bootc container lint
           yRUN
@@ -120,18 +128,20 @@ jobs:
           
           buildah bud \
             --pull=newer \
-            --tag "tokay:unstable" \
+            --build-arg "yIMAGE=$yIMAGE" \
+            --build-arg "yDATE=$yDATE" \
+            --tag "$yIMAGE:$yTAG" \
             --file yMAKE .
 
-          WORKDIR="$(mktemp -d ./tokay_chunkah_XXXXXX)"
+          WORKDIR="$(mktemp -d ./${yIMAGE}_chunkah_XXXXXX)"
           WORKDIR="$(realpath "$WORKDIR")"
           mkdir -p "$WORKDIR/out"
           trap 'rm -rf "$WORKDIR"' EXIT
 
-          podman inspect tokay:unstable > "$WORKDIR/chunkah-config.json"
+          podman inspect $yIMAGE:$yTAG > "$WORKDIR/chunkah-config.json"
 
           podman run --rm \
-            --mount=type=image,src=tokay:unstable,target=/chunkah \
+            --mount=type=image,src=$yIMAGE:$yTAG,target=/chunkah \
             -v "$WORKDIR/chunkah-config.json:/chunkah-config.json:ro,Z" \
             -v "$WORKDIR/out:/run/out:Z" \
             quay.io/coreos/chunkah:latest \
@@ -147,14 +157,15 @@ jobs:
           CHUNKID="$(podman pull "oci:$WORKDIR/out/chunked")"
 
           podman tag "$CHUNKID" \
-            "tokay:unstable"
+            "$yIMAGE:$yTAG"
 
           printenv TOKEN | podman login ghcr.io \
-            -u "${{ github.actor }}" --password-stdin
+            -u "$yUSER" --password-stdin
 
           SHA=""
           podman push --digestfile=/tmp/digestfile \
-          "tokay:unstable" "ghcr.io/calamityfox/tokay:unstable"
+            "$yIMAGE:$yTAG" "$yREGISTRY:$yTAG"
+          
           SHA=$(< /tmp/digestfile)
 
           echo "SHA=$SHA" >> "$GITHUB_OUTPUT"
@@ -179,7 +190,7 @@ jobs:
             --new-bundle-format=false \
             --use-signing-config=false \
             --key env://COSIGN \
-            "ghcr.io/calamityfox/tokay@${SHA}"
+            "$yREGISTRY@${SHA}"
 
         # https://github.com/containers/container-libs/issues/388
         # https://github.com/coreos/rpm-ostree/issues/5509
