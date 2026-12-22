@@ -88,7 +88,7 @@ jobs:
           yPACKAGE=(
             --exclude=alacritty,fuzzel,rygel,swaylock,waybar
 
-            niri noctalia plasma-login-manager
+            niri noctalia
 
             ark calibre dolphin dragonplayer filelight gwenview kate
             kclock kde-connect kde-partitionmanager keepassxc kget
@@ -98,15 +98,15 @@ jobs:
 
             age borgbackup openconnect parted rsync
 
-            'b43*' earlyoom flatpak glibc-common gtk-layer-shell
+            'b43*' earlyoom flatpak glibc-common greetd gtk-layer-shell
             gtk4-layer-shell kwallet 'iw*' 'NetworkManager*'
             nm-connection-editor PackageKit pinentry-gnome3 'plymouth*'
-            wireless-regdb wpa_supplicant 'xdg-desktop-portal*'
+            tuigreet wireless-regdb wpa_supplicant 'xdg-desktop-portal*'
             xdg-user-dirs zenity
             )
 
           ySERVICE=(
-            earlyoom NetworkManager plasmalogin.service
+            earlyoom greetd.service NetworkManager
             )
 
           mkdir --parents "${yDIRECTORY[@]}"
