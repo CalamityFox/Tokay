@@ -40,6 +40,7 @@ jobs:
           COSIGN: ${{ secrets.COSIGN }}
         run: |
           set -eoux pipefail
+          yDATE="$(date -u +%Y%m%d)"
           echo "yDATE=$(date -u +%Y%m%d)" >> "$GITHUB_ENV"
           cd "$GITHUB_WORKSPACE"
           git config --global init.defaultBranch main
