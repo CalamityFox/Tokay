@@ -106,14 +106,14 @@ jobs:
             )
 
           ySERVICE=(
-            earlyoom NetworkManager plasma-login-manager
+            earlyoom NetworkManager plasmalogin.service
             )
 
           mkdir --parents "${yDIRECTORY[@]}"
           # dnf5 install --assumeyes dnf-plugins
           # dnf5 config-manager addrepo "${yREPO[@]}"
           dnf5 install --assumeyes "${yPACKAGE[@]}"
-          systemctl enable "${ySERVICE[@]}"
+          systemctl enable --force "${ySERVICE[@]}"
 
           printf '%s %s\n' "$yIMAGE" "$yDATE" \
             > /usr/lib/fedora-release
