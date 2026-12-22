@@ -74,7 +74,6 @@ jobs:
 
           RUN <<'yRUN' sh
           set -eoux pipefail
-          yDATE="$(date -u +%Y%m%d)"
 
           yDIRECTORY=(
             /usr/share/$yIMAGE
@@ -111,6 +110,7 @@ jobs:
             )
 
           mkdir --parents "${yDIRECTORY[@]}"
+          dnf5 install --assumeyes dnf-plugins
           dnf5 config-manager addrepo "${yREPO[@]}"
           dnf5 install --assumeyes "${yPACKAGE[@]}"
           systemctl enable "${ySERVICE[@]}"
