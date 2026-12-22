@@ -81,9 +81,9 @@ jobs:
             /usr/share/flatpak/preinstall.d
             )
 
-          yREPO=(
-            --from-repofile=https://repo.librewolf.net/librewolf.repo
-            )
+          #yREPO=(
+          #  --from-repofile=https://repo.librewolf.net/librewolf.repo
+          #  )
 
           yPACKAGE=(
             --exclude=alacritty,fuzzel,rygel,swaylock,waybar
@@ -110,8 +110,8 @@ jobs:
             )
 
           mkdir --parents "${yDIRECTORY[@]}"
-          dnf5 install --assumeyes dnf-plugins
-          dnf5 config-manager addrepo "${yREPO[@]}"
+          # dnf5 install --assumeyes dnf-plugins
+          # dnf5 config-manager addrepo "${yREPO[@]}"
           dnf5 install --assumeyes "${yPACKAGE[@]}"
           systemctl enable "${ySERVICE[@]}"
 
