@@ -33,15 +33,15 @@ jobs:
       yTAG: unstable
 
     steps:
-      - name: run.yml
+      - name: create.yml
         if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
           COSIGN: ${{ secrets.COSIGN }}
         run: |
           set -eoux pipefail
-          yDATE="$(date -u +%Y%m%d)"
-          echo "yDATE=$(date -u +%Y%m%d)" >> "$GITHUB_ENV"
+          yDATE="$(date -u +%Y-%m-%d)"
+          echo "yDATE=$(date -u +%Y-%m-%d)" >> "$GITHUB_ENV"
           cd "$GITHUB_WORKSPACE"
           git config --global init.defaultBranch main
           git init
@@ -96,17 +96,18 @@ jobs:
             libreoffice-impress libreoffice-calc marknote okular
             thunderbird torbrowser-launcher
 
-            age borgbackup openconnect parted rsync
+            aerc age borgbackup openconnect parted rsync yt-dlp w3m
 
-            'b43*' earlyoom flatpak glibc-common greetd gtk-layer-shell
+            'b43*' earlyoom flatpak glibc-common gtk-layer-shell
             gtk4-layer-shell kwallet 'iw*' 'NetworkManager*'
-            nm-connection-editor PackageKit pinentry-gnome3 'plymouth*'
-            tuigreet wireless-regdb wpa_supplicant 'xdg-desktop-portal*'
+            nm-connection-editor PackageKit pinentry-gnome3
+            plasma-login-manager 'plymouth*' wireless-regdb
+            wpa_supplicant 'xdg-desktop-portal*'
             xdg-user-dirs zenity
             )
 
           ySERVICE=(
-            earlyoom greetd.service NetworkManager
+            earlyoom NetworkManager plasmalogin.service
             )
 
           mkdir --parents "${yDIRECTORY[@]}"
@@ -115,11 +116,11 @@ jobs:
           dnf5 install --assumeyes "${yPACKAGE[@]}"
           systemctl enable --force "${ySERVICE[@]}"
 
-          printf '%s %s\n' "$yIMAGE" "$yDATE" \
+          printf '%s %s\n' "Tokay" "$yDATE" \
             > /usr/lib/fedora-release
             
           printf 'VERSION=%s\nPRETTY_NAME="%s %s"\n' \
-            "$yDATE" "$yIMAGE" "$yDATE" \
+            "$yDATE" "Tokay" "$yDATE" \
             >> /usr/lib/os-release
 
           bootc container lint
