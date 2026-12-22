@@ -102,7 +102,7 @@ jobs:
 
             aerc age borgbackup openconnect parted rsync yt-dlp w3m
 
-            'b43*' earlyoom flatpak glibc-common gtk-layer-shell
+            'b43*' earlyoom ffmpeg-libs flatpak glibc-common gtk-layer-shell
             gtk4-layer-shell kwallet 'iw*' materia-kde-sddm 'NetworkManager*'
             nm-connection-editor PackageKit pinentry-gnome3
             plymouth plymouth-system-theme wireless-regdb
@@ -115,9 +115,15 @@ jobs:
             )
 
           mkdir --parents "${yDIRECTORY[@]}"
+          
+          dnf5 install --assumeyes \
+            https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
+            https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+            
           # dnf5 install --assumeyes dnf-plugins
           # dnf5 config-manager addrepo "${yREPO[@]}"
           dnf5 install --assumeyes "${yPACKAGE[@]}"
+          dnf5 group install --assumeyes multimedia
           systemctl enable --force "${ySERVICE[@]}"
 
           printf '%s %s\n' "Tokay" "$yDATE" \
