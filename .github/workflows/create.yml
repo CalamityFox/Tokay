@@ -98,10 +98,10 @@ jobs:
                 earlyoom NetworkManager plasma-login-manager
                 )
 
-              mkdir --parents "$${yDIRECTORY[@]}"
-              dnf5 config-manager addrepo "$${yREPO[@]}"            
-              dnf5 install --assumeyes "$${yPACKAGE[@]}"
-              systemctl enable "$${ySERVICE[@]}"
+              mkdir --parents "${yDIRECTORY[@]}"
+              dnf5 config-manager addrepo "${yREPO[@]}"            
+              dnf5 install --assumeyes "${yPACKAGE[@]}"
+              systemctl enable "${ySERVICE[@]}"
           
               echo "VERSION=$yDATE" \
                 >> /usr/lib/os-release
