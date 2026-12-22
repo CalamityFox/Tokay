@@ -103,9 +103,9 @@ jobs:
             aerc age borgbackup openconnect parted rsync yt-dlp w3m
 
             'b43*' earlyoom flatpak glibc-common gtk-layer-shell
-            gtk4-layer-shell kwallet 'iw*' 'NetworkManager*'
+            gtk4-layer-shell kwallet 'iw*' materia-kde-sddm 'NetworkManager*'
             nm-connection-editor PackageKit pinentry-gnome3
-            'plymouth*' wireless-regdb
+            plymouth plymouth-system-theme wireless-regdb
             wpa_supplicant 'xdg-desktop-portal*'
             xdg-user-dirs zenity
             )
